@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { getWaterQuality } from "../api/waterApi";
 import "../css/water.css";
@@ -23,27 +22,42 @@ const waterFields = [
 const parseDate = (dateString) => {
   if (!dateString) return 0;
 
-  const [datePart] = dateString.split(" ");
-  const [day, month, year] = datePart.split("-");
+  const [date] = dateString.split(" ");
+  const [day, month, year] = date.split("-");
 
-  return new Date(
-    Number(year),
-    Number(month) - 1,
-    Number(day)
-  ).getTime();
+  return new Date(year, month - 1, day).getTime();
+};
+
+const getLatestRecord = (records, stationName) => {
+  let latestRecord = null;
+
+  records.forEach((item) => {
+    if (item.station !== stationName) return;
+
+    if (
+      !latestRecord ||
+      parseDate(item.sampleDate) >
+        parseDate(latestRecord.sampleDate)
+    ) {
+      latestRecord = item;
+    }
+  });
+
+  return latestRecord;
 };
 
 function Water() {
   const [search, setSearch] = useState("");
   const [location, setLocation] = useState(null);
   const [showSuggestions, setShowSuggestions] = useState(false);
-
   const [locations, setLocations] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const normalizedSearch = search.trim().toLowerCase();
+
   useEffect(() => {
-    if (!search.trim()) {
+    if (!normalizedSearch) {
       setLocations([]);
       setLoading(false);
       setError("");
@@ -57,12 +71,12 @@ function Water() {
       setError("");
 
       try {
-        const data = await getWaterQuality(search.trim());
+        const data = await getWaterQuality(normalizedSearch);
 
         if (!ignore) {
           setLocations(data);
         }
-      } catch (err) {
+      } catch {
         if (!ignore) {
           setLocations([]);
           setError("Unable to fetch water quality data.");
@@ -78,65 +92,44 @@ function Water() {
       ignore = true;
       clearTimeout(timeout);
     };
-  }, [search]);
+  }, [normalizedSearch]);
 
-  const uniqueLocations = Array.from(
-    new Map(
+  const uniqueLocations = [
+    ...new Map(
       locations.map((item) => [item.station, item])
-    ).values()
-  );
+    ).values(),
+  ];
 
-  const filteredLocations = search.trim()
-    ? uniqueLocations
-        .filter((item) =>
-          [item.station, item.district].some((value) =>
-            (value || "")
-              .toLowerCase()
-              .includes(search.trim().toLowerCase())
-          )
-        )
-        .slice(0, 8)
-    : [];
-
-  const getLatestRecord = (stationName) => {
-    const records = locations
-      .filter((item) => item.station === stationName)
-      .sort(
-        (a, b) =>
-          parseDate(b.sampleDate) - parseDate(a.sampleDate)
-      );
-
-    return records[0] || null;
-  };
+  const filteredLocations = uniqueLocations
+    .filter((item) =>
+      [item.station, item.district].some((value) =>
+        (value || "").toLowerCase().includes(normalizedSearch)
+      )
+    )
+    .slice(0, 8);
 
   const selectLocation = (stationName) => {
-    const latestRecord = getLatestRecord(stationName);
+    const record = getLatestRecord(locations, stationName);
 
-    if (latestRecord) {
-      setLocation(latestRecord);
-      setSearch("");
-      setShowSuggestions(false);
-    }
+    if (!record) return;
+
+    setLocation(record);
+    setSearch("");
+    setShowSuggestions(false);
   };
 
   const handleSearch = (e) => {
     e.preventDefault();
 
-    if (loading || error || !search.trim()) return;
+    if (loading || error || !normalizedSearch) return;
 
     const found = uniqueLocations.find(
-      (item) =>
-        item.station?.toLowerCase() === search.trim().toLowerCase()
+      (item) => item.station?.toLowerCase() === normalizedSearch
     );
 
-    if (found) {
-      selectLocation(found.station);
-      return;
-    }
-
-    if (uniqueLocations.length > 0) {
-      selectLocation(uniqueLocations[0].station);
-    }
+    selectLocation(
+      found?.station || uniqueLocations[0]?.station
+    );
   };
 
   return (
@@ -144,20 +137,17 @@ function Water() {
       <div className="water-location-header">
         <div>
           <span className="water-header-label">
-            WATER MONITORING
+            ECOSENTINEL · ENVIRONMENTAL MONITORING
           </span>
 
-          <h1>Water Quality Monitoring</h1>
+          <h1>Water Quality</h1>
 
           <p>Explore water quality monitoring stations</p>
         </div>
       </div>
 
       <div className="water-search-container">
-        <form
-          className="water-search-form"
-          onSubmit={handleSearch}
-        >
+        <form className="water-search-form" onSubmit={handleSearch}>
           <div className="water-search-wrapper">
             <input
               type="text"
@@ -172,25 +162,19 @@ function Water() {
               onFocus={() => setShowSuggestions(true)}
             />
 
-            {showSuggestions && search.trim() && (
+            {showSuggestions && normalizedSearch && (
               <div className="water-suggestions">
                 {loading ? (
-                  <p className="water-no-results">
-                    Searching...
-                  </p>
+                  <p className="water-no-results">Searching...</p>
                 ) : error ? (
-                  <p className="water-no-results">
-                    {error}
-                  </p>
+                  <p className="water-no-results">{error}</p>
                 ) : filteredLocations.length > 0 ? (
                   filteredLocations.map((item) => (
                     <button
                       type="button"
                       className="water-suggestion-item"
                       key={item.station}
-                      onClick={() =>
-                        selectLocation(item.station)
-                      }
+                      onClick={() => selectLocation(item.station)}
                     >
                       <span>{item.station}</span>
 
@@ -269,10 +253,7 @@ function Water() {
               const value = location[key];
 
               return (
-                <div
-                  className="water-quality-card"
-                  key={key}
-                >
+                <div className="water-quality-card" key={key}>
                   <p>{label}</p>
 
                   <strong>

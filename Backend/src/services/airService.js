@@ -17,38 +17,19 @@ export const fetchAirQuality = async (latitude, longitude) => {
     throw new Error("Invalid latitude or longitude");
   }
 
-  const coordinates = {
+  const airParams = new URLSearchParams({
     latitude: lat,
     longitude: lon,
-  };
-
-  const airParams = new URLSearchParams({
-    ...coordinates,
-    current: [
-      "pm2_5",
-      "pm10",
-      "carbon_monoxide",
-      "nitrogen_dioxide",
-      "sulphur_dioxide",
-      "ozone",
-      "european_aqi",
-      "us_aqi",
-      "uv_index",
-      "ammonia",
-      "aerosol_optical_depth",
-      "dust",
-    ].join(","),
+    current:
+      "pm2_5,pm10,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone,european_aqi,us_aqi,uv_index,ammonia,aerosol_optical_depth,dust",
     timezone: "auto",
   });
 
   const weatherParams = new URLSearchParams({
-    ...coordinates,
-    current: [
-      "temperature_2m",
-      "relative_humidity_2m",
-      "precipitation",
-      "wind_speed_10m",
-    ].join(","),
+    latitude: lat,
+    longitude: lon,
+    current:
+      "temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m",
     timezone: "auto",
   });
 
