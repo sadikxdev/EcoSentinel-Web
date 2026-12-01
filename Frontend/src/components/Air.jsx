@@ -25,8 +25,27 @@ const weatherFields = [
   ["Wind Speed", "wind_speed_10m", "km/h"],
 ];
 
+const airRanges = {
+  pm2_5: [25, 50],
+  pm10: [50, 100],
+  carbon_monoxide: [4000, 10000],
+  nitrogen_dioxide: [40, 100],
+  sulphur_dioxide: [20, 80],
+  ozone: [100, 180],
+  european_aqi: [20, 40],
+  us_aqi: [50, 100],
+  uv_index: [2, 5],
+  ammonia: [200, 400],
+  aerosol_optical_depth: [0.5, 1],
+  dust: [50, 100],
+  precipitation: [2, 10],
+  wind_speed_10m: [20, 40],
+};
+
 const getLevel = (value, key) => {
-  if (value == null || !Number.isFinite(Number(value))) return "normal";
+  if (value == null || !Number.isFinite(Number(value))) {
+    return "normal";
+  }
 
   const number = Number(value);
 
@@ -42,24 +61,7 @@ const getLevel = (value, key) => {
     return "danger";
   }
 
-  const ranges = {
-    pm2_5: [25, 50],
-    pm10: [50, 100],
-    carbon_monoxide: [4000, 10000],
-    nitrogen_dioxide: [40, 100],
-    sulphur_dioxide: [20, 80],
-    ozone: [100, 180],
-    european_aqi: [20, 40],
-    us_aqi: [50, 100],
-    uv_index: [2, 5],
-    ammonia: [200, 400],
-    aerosol_optical_depth: [0.5, 1],
-    dust: [50, 100],
-    precipitation: [2, 10],
-    wind_speed_10m: [20, 40],
-  };
-
-  const range = ranges[key];
+  const range = airRanges[key];
 
   if (!range) return "normal";
   if (number <= range[0]) return "good";
@@ -77,11 +79,11 @@ function Air() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const filteredLocations = search.trim()
+  const normalizedSearch = search.trim().toLowerCase();
+
+  const filteredLocations = normalizedSearch
     ? locations
-        .filter((item) =>
-          item.loc.toLowerCase().includes(search.trim().toLowerCase()),
-        )
+        .filter((item) => item.loc.toLowerCase().includes(normalizedSearch))
         .slice(0, 8)
     : [];
 
@@ -93,6 +95,8 @@ function Air() {
     const fetchData = async () => {
       setLoading(true);
       setError("");
+      setAirData(null);
+      setWeatherData(null);
 
       try {
         const result = await getAirQuality(location.lat, location.long);
@@ -101,7 +105,7 @@ function Air() {
 
         setAirData(result.air);
         setWeatherData(result.weather);
-      } catch (err) {
+      } catch {
         if (ignore) return;
 
         setAirData(null);
@@ -117,9 +121,6 @@ function Air() {
       }
     };
 
-    setAirData(null);
-    setWeatherData(null);
-
     fetchData();
 
     return () => {
@@ -128,18 +129,18 @@ function Air() {
   }, [location]);
 
   const selectLocation = (item) => {
-    if (
-      !Number.isFinite(Number(item.lat)) ||
-      !Number.isFinite(Number(item.long))
-    ) {
+    const lat = Number(item.lat);
+    const long = Number(item.long);
+
+    if (!Number.isFinite(lat) || !Number.isFinite(long)) {
       setError("Invalid location coordinates.");
       return;
     }
 
     setLocation({
       name: item.loc,
-      lat: Number(item.lat),
-      long: Number(item.long),
+      lat,
+      long,
     });
 
     setSearch("");
@@ -151,7 +152,7 @@ function Air() {
     e.preventDefault();
 
     const found = locations.find(
-      (item) => item.loc.toLowerCase() === search.trim().toLowerCase(),
+      (item) => item.loc.toLowerCase() === normalizedSearch,
     );
 
     if (!found) {
@@ -165,15 +166,18 @@ function Air() {
   const renderCards = (fields, data) =>
     fields.map(([label, key, unit]) => {
       const value = data?.[key];
+      const level = getLevel(value, key);
 
       return (
-        <div className={`air-card ${getLevel(value, key)}`} key={key}>
+        <div className={`air-card ${level}`} key={key}>
           <span className="air-card-label">{label}</span>
+
           <strong className="air-card-value">
             {value == null ? "N/A" : `${value}${unit ? ` ${unit}` : ""}`}
           </strong>
+
           <span className="air-card-status">
-            {value == null ? "Unavailable" : getLevel(value, key)}
+            {value == null ? "Unavailable" : level}
           </span>
         </div>
       );
@@ -182,17 +186,16 @@ function Air() {
   return (
     <main className="air-page">
       <section className="air-hero">
-        <div className="air-hero-content">
+        <div>
           <span className="air-eyebrow">
             ECOSENTINEL · ENVIRONMENTAL MONITORING
           </span>
+
           <h1>Air Quality</h1>
-          <p>
-            Monitor air pollution and atmospheric conditions to understand the
-            air around you.
-          </p>
+
+          <p>Monitor air pollution and local air quality.</p>
         </div>
-        <div className="air-hero-decoration" />
+        <div className="air-hero-decoration"/>
       </section>
 
       <section className="air-search-panel">
@@ -211,7 +214,7 @@ function Air() {
               onFocus={() => setShowSuggestions(true)}
             />
 
-            {showSuggestions && search.trim() && (
+            {showSuggestions && normalizedSearch && (
               <div className="air-suggestions">
                 {filteredLocations.length ? (
                   filteredLocations.map((item, index) => (
@@ -240,12 +243,15 @@ function Air() {
       <section className="air-location">
         <div className="air-location-info">
           <span className="air-location-label">MONITORING LOCATION</span>
+
           <h2>{location?.name || "Select a location"}</h2>
         </div>
+
         {location && (
           <div className="air-coordinate">
             <span>Latitude</span>
             <strong>{location.lat}</strong>
+
             <span>Longitude</span>
             <strong>{location.long}</strong>
           </div>
@@ -263,7 +269,9 @@ function Air() {
       {!location && !loading && (
         <div className="air-empty-state">
           <div className="air-empty-icon">🌿</div>
+
           <h3>Select a location</h3>
+
           <p>
             Search for a location to view its recorded air quality and weather
             information.
