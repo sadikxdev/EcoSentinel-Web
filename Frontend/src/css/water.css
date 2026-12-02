@@ -2,12 +2,7 @@
   width: 100%;
   min-height: 100vh;
   padding: 36px 40px 60px;
-  background: linear-gradient(
-    135deg,
-    #ecfeff 0%,
-    #f8fafc 48%,
-    #e0f2fe 100%
-  );
+  background: linear-gradient(135deg, #ecfeff, #f8fafc 48%, #e0f2fe);
   color: #164155;
   font-family: "Inter", "Segoe UI", sans-serif;
   box-sizing: border-box;
@@ -18,22 +13,13 @@
 }
 
 .water-location-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 30px 34px;
-  margin-bottom: 28px;
-  background: linear-gradient(
-    115deg,
-    #164e63,
-    #0e7490,
-    #22a3a8
-  );
-  border-radius: 20px;
-  box-shadow: 0 12px 30px rgba(14, 116, 144, 0.16);
   position: relative;
   overflow: hidden;
+  padding: 34px;
+  margin-bottom: 28px;
+  border-radius: 20px;
+  background: linear-gradient(115deg, #164e63, #0e7490, #22a3a8);
+  box-shadow: 0 12px 30px rgba(14, 116, 144, 0.16);
 }
 
 .water-location-header::after {
@@ -61,29 +47,27 @@
   position: relative;
   z-index: 1;
   margin: 0;
-  color: #ffffff;
+  color: #fff;
   font-size: clamp(25px, 3vw, 35px);
-  font-weight: 700;
-  letter-spacing: -0.7px;
   line-height: 1.3;
-  overflow-wrap: anywhere;
+  letter-spacing: -0.7px;
 }
 
 .water-location-header p {
   margin: 12px 0 0;
   color: #d9f5f8;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .water-search-container {
   position: relative;
   z-index: 10;
-  margin-bottom: 28px;
   padding: 22px;
-  background: rgba(255, 255, 255, 0.85);
+  margin-bottom: 24px;
   border: 1px solid #cce7ee;
   border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
   box-shadow: 0 8px 25px rgba(14, 116, 144, 0.06);
 }
 
@@ -105,12 +89,12 @@
   padding: 0 18px;
   border: 1px solid #c5dfe7;
   border-radius: 12px;
+  outline: none;
   background: #f8fcfd;
   color: #164155;
   font: inherit;
   font-size: 15px;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: 0.2s ease;
 }
 
 .water-search-wrapper input:focus {
@@ -128,17 +112,22 @@
   border: none;
   border-radius: 12px;
   background: #0e7490;
-  color: white;
+  color: #fff;
   font: inherit;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  transition: 0.2s ease;
 }
 
-.water-search-btn:hover {
+.water-search-btn:hover:not(:disabled) {
   background: #155e75;
   transform: translateY(-1px);
+}
+
+.water-search-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .water-suggestions {
@@ -149,9 +138,9 @@
   z-index: 20;
   max-height: 260px;
   overflow-y: auto;
-  background: #ffffff;
   border: 1px solid #cce7ee;
   border-radius: 12px;
+  background: #fff;
   box-shadow: 0 12px 30px rgba(8, 60, 80, 0.14);
 }
 
@@ -193,11 +182,158 @@
   font-size: 14px;
 }
 
+.water-error-message {
+  margin: 12px 0 0;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.water-location {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 30px;
+  margin: 24px 0;
+  border: 1px solid #d7e9ed;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.water-location-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.water-location-label {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.water-location-info h2 {
+  margin: 0;
+  color: #164e63;
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+
+.water-location-info p {
+  margin: 0;
+  color: #647b89;
+  font-size: 14px;
+}
+
+.water-location-details {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.water-location-details span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.water-location-details strong {
+  color: #164e63;
+  font-size: 14px;
+}
+
+.water-empty-state {
+  padding: 55px 20px;
+  border: 1px dashed #c5dfe7;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f8fcfd, #ecfeff);
+  text-align: center;
+}
+
+.water-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 20px;
+  border-radius: 22px;
+  background: #cffafe;
+  font-size: 34px;
+}
+
+.water-empty-state h2 {
+  margin: 0 0 12px;
+  color: #164e63;
+  font-size: 21px;
+}
+
+.water-empty-state p {
+  max-width: 500px;
+  margin: 0 auto;
+  color: #647b89;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.water-assessment {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 25px;
+  margin-bottom: 26px;
+  border: 1px solid #f5d9a7;
+  border-left: 5px solid #d97706;
+  border-radius: 16px;
+  background: #fffbeb;
+}
+
+.water-assessment-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fef3c7;
+  color: #b45309;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.water-assessment h2 {
+  margin: 0 0 10px;
+  color: #92400e;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.water-assessment p {
+  margin: 0;
+  color: #785b32;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.water-panel-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #0e7490;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
 .water-monitoring-panel {
   padding: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  margin-bottom: 35px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 12px 35px rgba(14, 116, 144, 0.07);
@@ -212,93 +348,39 @@
   border-bottom: 1px solid #e0edf2;
 }
 
-.water-panel-label {
-  display: block;
-  margin-bottom: 8px;
-  color: #0e7490;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-
 .water-panel-heading h2 {
   margin: 0;
   color: #164e63;
   font-size: 23px;
   font-weight: 700;
-  letter-spacing: -0.4px;
 }
 
-.water-empty-state {
-  padding: 55px 20px;
-  text-align: center;
-  border: 1px dashed #c5dfe7;
-  border-radius: 16px;
-  background: linear-gradient(
-    145deg,
-    #f8fcfd,
-    #ecfeff
-  );
-}
-
-.water-empty-icon {
-  width: 75px;
-  height: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 20px;
-  border-radius: 22px;
-  background: #cffafe;
-  font-size: 34px;
-}
-
-.water-empty-state h3 {
-  margin: 0 0 12px;
-  color: #164e63;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.water-empty-state p {
-  max-width: 500px;
-  margin: 0 auto;
+.water-panel-heading p {
+  margin: 9px 0 0;
   color: #647b89;
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 13px;
 }
 
 .water-quality-grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, 210px), 1fr)
-  );
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 18px;
 }
 
 .water-quality-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   min-width: 0;
   min-height: 155px;
-  padding: 23px 22px;
+  padding: 22px;
+  overflow: hidden;
   border: 1px solid #cce7ee;
   border-radius: 16px;
-  overflow: hidden;
-  background: linear-gradient(
-    145deg,
-    #f0fdff,
-    #e0f2fe
-  );
+  background: linear-gradient(145deg, #f0fdff, #e0f2fe);
+  text-align: left;
+  cursor: pointer;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.water-quality-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 24px rgba(14, 116, 144, 0.1);
 }
 
 .water-quality-card::before {
@@ -324,33 +406,347 @@
   pointer-events: none;
 }
 
-.water-quality-card p {
+.water-quality-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(14, 116, 144, 0.1);
+}
+
+.water-quality-card:focus-visible {
+  outline: 3px solid rgba(14, 116, 144, 0.35);
+  outline-offset: 3px;
+}
+
+.water-card-topline {
   position: relative;
   z-index: 1;
-  margin: 0 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.water-card-name {
   color: #486575;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.5;
+}
+
+.water-info-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  border: 1px solid #8bbbc8;
+  border-radius: 50%;
+  color: #0e7490;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .water-quality-card strong {
   position: relative;
   z-index: 1;
   color: #164e63;
-  font-size: clamp(22px, 2.5vw, 29px);
+  font-size: clamp(20px, 2.3vw, 27px);
   font-weight: 750;
-  line-height: 1.3;
-  letter-spacing: -0.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .water-card-status {
   position: relative;
   z-index: 1;
-  margin-top: 12px;
+  margin-top: auto;
+  padding-top: 12px;
   color: #647b89;
   font-size: 12px;
   font-weight: 500;
+}
+
+.water-quality-card.no-reading {
+  background: linear-gradient(145deg, #f8fafc, #eef2f7);
+  border-color: #dce5eb;
+}
+
+.water-quality-card.no-reading::before {
+  background: #94a3b8;
+}
+
+.water-quality-card.no-reading strong {
+  color: #64748b;
+  font-size: 18px;
+}
+
+.water-quality-card.no-reading .water-info-mark {
+  border-color: #b6c3ce;
+  color: #64748b;
+}
+
+.water-expand-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 190px;
+  padding: 12px 22px;
+  margin: 28px auto 0;
+  border: 1px solid #0e7490;
+  border-radius: 10px;
+  background: #fff;
+  color: #0e7490;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.water-expand-btn:hover {
+  background: #0e7490;
+  color: #fff;
+}
+
+.water-expand-btn span {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.water-health-section {
+  margin: 40px 0;
+}
+
+.water-section-heading {
+  margin-bottom: 24px;
+}
+
+.water-section-heading h2 {
+  margin: 0;
+  color: #164e63;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.water-section-heading p {
+  margin: 10px 0 0;
+  color: #647b89;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.water-advice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.water-advice-card {
+  padding: 25px;
+  border: 1px solid #bfe8d3;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #f0fdf4, #ecfdf5);
+  box-shadow: 0 8px 22px rgba(22, 101, 52, 0.04);
+}
+
+.water-advice-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  color: #166534;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.water-advice-card h3 span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 15px;
+}
+
+.water-advice-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding-left: 20px;
+  margin: 0;
+  color: #45675a;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.water-advice-card li {
+  padding-left: 3px;
+}
+
+.water-avoid-card {
+  border-color: #f5d4c8;
+  background: linear-gradient(145deg, #fff7ed, #fff1f2);
+}
+
+.water-avoid-card h3 {
+  color: #9a3412;
+}
+
+.water-avoid-card h3 span {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.water-avoid-card ul {
+  color: #795548;
+}
+
+.water-sensitive-note {
+  padding: 21px 24px;
+  margin-top: 20px;
+  border: 1px solid #bae6fd;
+  border-left: 5px solid #0284c7;
+  border-radius: 13px;
+  background: #f0f9ff;
+}
+
+.water-sensitive-note strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #075985;
+  font-size: 15px;
+}
+
+.water-sensitive-note p {
+  margin: 0;
+  color: #42677e;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.water-disclaimer {
+  padding: 17px 20px;
+  margin: 35px 0 0;
+  border: 1px solid #dbe8ee;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.65);
+  color: #647b89;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.water-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(10, 35, 48, 0.62);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.water-parameter-modal {
+  position: relative;
+  width: 100%;
+  max-width: 570px;
+  max-height: 85vh;
+  padding: 32px;
+  overflow-y: auto;
+  border: 1px solid #d6edf2;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+  animation: waterModalIn 0.22s ease;
+}
+
+@keyframes waterModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.water-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #ecfeff;
+  color: #164e63;
+  font-size: 25px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.water-modal-close:hover {
+  background: #cffafe;
+  transform: rotate(90deg);
+}
+
+.water-parameter-modal h2 {
+  padding-right: 35px;
+  margin: 0 0 22px;
+  color: #164e63;
+  font-size: 25px;
+  line-height: 1.4;
+}
+
+.water-modal-reading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 18px;
+  margin-bottom: 24px;
+  border: 1px solid #cce7ee;
+  border-radius: 12px;
+  background: #f0fdff;
+}
+
+.water-modal-reading span {
+  color: #647b89;
+  font-size: 13px;
+}
+
+.water-modal-reading strong {
+  color: #0e7490;
+  font-size: 17px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.water-parameter-modal h3 {
+  margin: 21px 0 8px;
+  color: #164e63;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.water-parameter-modal p {
+  margin: 0;
+  color: #526b79;
+  font-size: 14px;
+  line-height: 1.8;
 }
 
 @media (max-width: 1024px) {
@@ -363,7 +759,7 @@
   }
 
   .water-quality-grid {
-    gap: 16px;
+    gap: 15px;
   }
 }
 
@@ -373,9 +769,18 @@
   }
 
   .water-location-header {
-    padding: 24px;
-    margin-bottom: 22px;
+    padding: 25px;
     border-radius: 16px;
+  }
+
+  .water-location {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .water-location-details {
+    width: 100%;
   }
 
   .water-monitoring-panel {
@@ -393,25 +798,30 @@
   }
 
   .water-quality-card {
-    min-height: 140px;
-    padding: 18px 16px;
-    border-radius: 13px;
-  }
-
-  .water-quality-card p {
-    font-size: 13px;
-    margin-bottom: 16px;
+    min-height: 145px;
+    padding: 17px 15px;
   }
 
   .water-quality-card strong {
-    font-size: 23px;
+    font-size: 21px;
+  }
+
+  .water-advice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .water-assessment {
+    padding: 20px;
+  }
+
+  .water-section-heading h2 {
+    font-size: 24px;
   }
 }
 
 @media (max-width: 600px) {
   .water-search-container {
     padding: 14px;
-    margin-bottom: 20px;
   }
 
   .water-search-form {
@@ -419,13 +829,21 @@
     gap: 10px;
   }
 
-  .water-search-wrapper {
-    width: 100%;
-  }
-
   .water-search-btn {
     width: 100%;
     height: 46px;
+  }
+
+  .water-assessment {
+    gap: 12px;
+  }
+
+  .water-assessment h2 {
+    font-size: 17px;
+  }
+
+  .water-parameter-modal {
+    padding: 27px 21px;
   }
 }
 
@@ -442,6 +860,10 @@
     font-size: 23px;
   }
 
+  .water-location-info h2 {
+    font-size: 21px;
+  }
+
   .water-monitoring-panel {
     padding: 18px 12px;
   }
@@ -455,16 +877,32 @@
   }
 
   .water-quality-card {
-    min-height: 125px;
-    padding: 16px 12px;
+    min-height: 135px;
+    padding: 15px 11px;
   }
 
-  .water-quality-card p {
+  .water-card-name {
     font-size: 12px;
   }
 
   .water-quality-card strong {
-    font-size: 20px;
+    font-size: 18px;
+  }
+
+  .water-card-status {
+    font-size: 10px;
+  }
+
+  .water-advice-card {
+    padding: 20px 17px;
+  }
+
+  .water-sensitive-note {
+    padding: 17px;
+  }
+
+  .water-parameter-modal h2 {
+    font-size: 21px;
   }
 }
 
@@ -475,76 +913,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .water-quality-card {
-    transition: none;
-  }
-
-  .water-quality-card:hover {
-    transform: none;
-  }
-
-  .water-search-btn {
-    transition: none;
-  }
-}
-
-.water-location {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  padding: 24px 30px;
-  margin: 24px 0;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 18px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-}
-
-.water-location-info {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.water-location-label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  color: #64748b;
-}
-
-.water-location-info h2 {
-  margin: 0;
-  font-size: 24px;
-  color: #153d2b;
-  word-break: break-word;
-}
-
-.water-location-details {
-  display: grid;
-  grid-template-columns: auto auto;
-  gap: 8px 16px;
-  align-items: center;
-}
-
-.water-location-details span {
-  color: #64748b;
-  font-size: 13px;
-}
-
-.water-location-details strong {
-  color: #153d2b;
-  font-size: 14px;
-}
-
-@media (max-width: 768px) {
-  .water-location {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .water-location-details {
-    width: 100%;
+  .water-section *,
+  .water-section *::before,
+  .water-section *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
