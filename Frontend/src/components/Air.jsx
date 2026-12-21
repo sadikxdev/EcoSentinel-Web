@@ -12,7 +12,7 @@ const airFields = [
     description:
       "Very fine particles that can travel deep into the lungs and may enter the bloodstream.",
     concern:
-      "Higher exposure is associated with breathing and cardiovascular problems. People with asthma, heart or lung disease, children and older adults may be more sensitive.",
+      "Higher exposure is associated with breathing and cardiovascular problems. Children, older adults and people with heart or lung conditions may be more sensitive.",
     action:
       "Reduce time near traffic, smoke and other particle sources when levels are elevated.",
   },
@@ -38,7 +38,7 @@ const airFields = [
     concern:
       "Ozone can irritate the lungs, cause coughing or throat irritation, and worsen asthma.",
     action:
-      "When ozone is elevated, reduce prolonged or strenuous outdoor activity, especially in the afternoon.",
+      "Reduce prolonged or strenuous outdoor activity when ozone levels are elevated.",
   },
   {
     label: "Nitrogen Dioxide",
@@ -74,18 +74,7 @@ const airFields = [
     concern:
       "High concentrations can reduce oxygen delivery in the body. Outdoor readings do not replace an indoor carbon-monoxide alarm.",
     action:
-      "Maintain working carbon-monoxide alarms and never run fuel-burning engines indoors or in enclosed spaces.",
-  },
-  {
-    label: "Ammonia",
-    key: "ammonia",
-    unit: "µg/m³",
-    description:
-      "A gas that can come from agriculture, waste and industrial activities.",
-    concern:
-      "High concentrations can irritate the eyes, throat and respiratory tract.",
-    action:
-      "Avoid direct exposure to strong fumes and move to fresh air if irritation occurs.",
+      "Maintain working carbon-monoxide alarms and never run fuel-burning engines indoors.",
   },
   {
     label: "Dust",
@@ -107,7 +96,7 @@ const airFields = [
     concern:
       "It is an atmospheric indicator, not a direct measurement of the concentration you breathe at ground level.",
     action:
-      "Use the pollutant readings and air-quality index for personal exposure decisions rather than this value alone.",
+      "Use pollutant readings and the air-quality index for personal exposure decisions rather than this value alone.",
   },
   {
     label: "UV Index",
@@ -119,6 +108,24 @@ const airFields = [
     action:
       "When the UV index is 3 or higher, use shade, protective clothing, sunglasses and broad-spectrum sunscreen.",
   },
+  {
+    label: "European AQI",
+    key: "european_aqi",
+    unit: "",
+    description:
+      "European Air Quality Index representing overall air pollution.",
+    concern: "Higher index values indicate increasingly poor air quality.",
+    action: "Follow the overall air-quality recommendations shown below.",
+  },
+  {
+    label: "US AQI",
+    key: "us_aqi",
+    unit: "",
+    description:
+      "United States Air Quality Index representing overall air pollution.",
+    concern: "Higher index values indicate greater potential health concerns.",
+    action: "Follow the overall air-quality recommendations shown below.",
+  },
 ];
 
 const weatherFields = [
@@ -128,34 +135,124 @@ const weatherFields = [
   ["Wind Speed", "wind_speed_10m", "km/h"],
 ];
 
-const aqiBands = [
+const usAqiBands = [
   {
     max: 50,
     label: "GOOD",
-    description: "Air quality is generally satisfactory.",
+    description:
+      "Air quality is satisfactory and air pollution poses little or no risk.",
   },
   {
     max: 100,
-    label: "SATISFACTORY",
+    label: "MODERATE",
     description:
-      "Air quality is acceptable; unusually sensitive people may notice effects.",
+      "Air quality is acceptable. Unusually sensitive people may experience some effects.",
   },
   {
     max: 150,
-    label: "MODERATE",
-    description: "Sensitive groups may experience health effects.",
+    label: "UNHEALTHY FOR SENSITIVE GROUPS",
+    description:
+      "Sensitive groups may experience health effects. The general public is less likely to be affected.",
   },
   {
     max: 200,
-    label: "POOR",
-    description: "Some members of the public may experience health effects.",
+    label: "UNHEALTHY",
+    description:
+      "Some members of the public may experience health effects. Sensitive groups may experience more serious effects.",
+  },
+  {
+    max: 300,
+    label: "VERY UNHEALTHY",
+    description:
+      "Health alert: the risk of health effects is increased for everyone.",
   },
   {
     max: Infinity,
-    label: "VERY POOR / CRITICAL",
-    description: "Health effects may be more widespread; reduce exposure.",
+    label: "HAZARDOUS",
+    description:
+      "Health warning: everyone may experience more serious health effects.",
   },
 ];
+
+const europeanAqiBands = [
+  { max: 20, label: "GOOD", description: "Air quality is good." },
+  {
+    max: 40,
+    label: "FAIR",
+    description: "Air quality is generally acceptable.",
+  },
+  {
+    max: 60,
+    label: "MODERATE",
+    description: "Air pollution may affect sensitive people.",
+  },
+  {
+    max: 80,
+    label: "POOR",
+    description: "Air pollution may cause health effects.",
+  },
+  {
+    max: 100,
+    label: "VERY POOR",
+    description: "Health effects may become more widespread.",
+  },
+  {
+    max: Infinity,
+    label: "EXTREMELY POOR",
+    description: "Air quality is extremely poor. Reduce exposure.",
+  },
+];
+
+const cpcbPollutantBands = {
+  pm2_5: [
+    { max: 30, label: "GOOD", rank: 0 },
+    { max: 60, label: "SATISFACTORY", rank: 1 },
+    { max: 90, label: "MODERATE", rank: 2 },
+    { max: 120, label: "POOR", rank: 3 },
+    { max: 250, label: "VERY POOR", rank: 4 },
+    { max: Infinity, label: "SEVERE", rank: 5 },
+  ],
+  pm10: [
+    { max: 50, label: "GOOD", rank: 0 },
+    { max: 100, label: "SATISFACTORY", rank: 1 },
+    { max: 250, label: "MODERATE", rank: 2 },
+    { max: 350, label: "POOR", rank: 3 },
+    { max: 430, label: "VERY POOR", rank: 4 },
+    { max: Infinity, label: "SEVERE", rank: 5 },
+  ],
+  nitrogen_dioxide: [
+    { max: 40, label: "GOOD", rank: 0 },
+    { max: 80, label: "SATISFACTORY", rank: 1 },
+    { max: 180, label: "MODERATE", rank: 2 },
+    { max: 280, label: "POOR", rank: 3 },
+    { max: 400, label: "VERY POOR", rank: 4 },
+    { max: Infinity, label: "SEVERE", rank: 5 },
+  ],
+  sulphur_dioxide: [
+    { max: 40, label: "GOOD", rank: 0 },
+    { max: 80, label: "SATISFACTORY", rank: 1 },
+    { max: 380, label: "MODERATE", rank: 2 },
+    { max: 800, label: "POOR", rank: 3 },
+    { max: 1600, label: "VERY POOR", rank: 4 },
+    { max: Infinity, label: "SEVERE", rank: 5 },
+  ],
+  ozone: [
+    { max: 50, label: "GOOD", rank: 0 },
+    { max: 100, label: "SATISFACTORY", rank: 1 },
+    { max: 168, label: "MODERATE", rank: 2 },
+    { max: 208, label: "POOR", rank: 3 },
+    { max: 748, label: "VERY POOR", rank: 4 },
+    { max: Infinity, label: "SEVERE", rank: 5 },
+  ],
+  carbon_monoxide: [
+    { max: 1, label: "GOOD", rank: 0 },
+    { max: 2, label: "SATISFACTORY", rank: 1 },
+    { max: 10, label: "MODERATE", rank: 2 },
+    { max: 17, label: "POOR", rank: 3 },
+    { max: 34, label: "VERY POOR", rank: 4 },
+    { max: Infinity, label: "SEVERE", rank: 5 },
+  ],
+};
 
 const levelClass = (label = "") =>
   label.toLowerCase().replaceAll(" ", "-").replaceAll("/", "-");
@@ -166,63 +263,102 @@ const validNumber = (value) =>
   value !== "" &&
   Number.isFinite(Number(value));
 
-// Open-Meteo returns current.time in the selected location's local clock time.
-// Apply its UTC offset so freshness checks remain correct for locations in other time zones.
-const getOpenMeteoTimestamp = (airData) => {
-  if (!airData?.time) return null;
-  const match = String(airData.time).match(
-    /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/,
-  );
-  if (!match) return null;
-  const [, year, month, day, hour, minute] = match;
-  const localClockAsUtc = Date.UTC(
-    Number(year),
-    Number(month) - 1,
-    Number(day),
-    Number(hour),
-    Number(minute),
-  );
-  const offset = validNumber(airData.utc_offset_seconds)
-    ? Number(airData.utc_offset_seconds)
-    : 0;
-  return new Date(localClockAsUtc - offset * 1000);
+const getOpenMeteoTimestamp = (data) => {
+  const value = data?.time ?? data?.current?.time;
+
+  if (!value) return null;
+
+  const timestamp = new Date(value);
+
+  return Number.isNaN(timestamp.getTime()) ? null : timestamp;
+};
+
+const isFreshReading = (data) => {
+  const timestamp = getOpenMeteoTimestamp(data);
+
+  if (!timestamp) return true;
+
+  const ageHours = (Date.now() - timestamp.getTime()) / 36e5;
+
+  return ageHours <= 6 && ageHours >= -1;
 };
 
 const classifyUsAqi = (value) => {
   if (!validNumber(value) || Number(value) < 0) return null;
-  return aqiBands.find((band) => Number(value) <= band.max);
+
+  return usAqiBands.find((band) => Number(value) <= band.max);
 };
 
 const classifyEuropeanAqi = (value) => {
   if (!validNumber(value) || Number(value) < 0) return null;
+
+  return europeanAqiBands.find((band) => Number(value) <= band.max);
+};
+
+const classifyParameter = (field, value, subIndex) => {
+  if (!validNumber(value)) {
+    if (validNumber(subIndex)) {
+      return classifyUsAqi(subIndex);
+    }
+
+    return null;
+  }
+
   const number = Number(value);
-  if (number <= 20) return aqiBands[0];
-  if (number <= 40) return aqiBands[1];
-  if (number <= 60) return aqiBands[2];
-  if (number <= 80) return aqiBands[3];
-  return aqiBands[4];
+
+  if (field.key === "uv_index") {
+    if (number <= 2) return { label: "GOOD" };
+    if (number <= 5) return { label: "MODERATE" };
+    if (number <= 7) return { label: "HIGH" };
+    if (number <= 10) return { label: "VERY HIGH" };
+
+    return { label: "EXTREME" };
+  }
+
+  if (field.key === "european_aqi") {
+    return classifyEuropeanAqi(number);
+  }
+
+  if (field.key === "us_aqi") {
+    return classifyUsAqi(number);
+  }
+
+  const bands = cpcbPollutantBands[field.key];
+
+  if (bands) {
+    const concentration =
+      field.key === "carbon_monoxide" ? number / 1000 : number;
+
+    const status = bands.find((band) => concentration <= band.max);
+
+    return status ? { ...status, standard: "CPCB indicative" } : null;
+  }
+
+  if (validNumber(subIndex)) {
+    return classifyUsAqi(subIndex);
+  }
+
+  return null;
 };
 
 const getOverallAssessment = (airData) => {
-  if (!airData)
+  if (!airData) {
     return {
       label: "INSUFFICIENT DATA",
       reason: "Air-quality readings are not available.",
     };
+  }
 
-  const time = getOpenMeteoTimestamp(airData);
-  if (time && !Number.isNaN(time.getTime())) {
-    const ageHours = (Date.now() - time.getTime()) / 36e5;
-    if (ageHours > 6 || ageHours < -1) {
-      return {
-        label: "INSUFFICIENT DATA",
-        reason:
-          "The available air-quality reading is too old or has an invalid timestamp.",
-      };
-    }
+  if (!isFreshReading(airData)) {
+    return {
+      label: "INSUFFICIENT DATA",
+      reason:
+        "The available air-quality reading is too old or has an invalid timestamp.",
+    };
   }
 
   const usAssessment = classifyUsAqi(airData.us_aqi);
+
   if (usAssessment) {
     return {
       ...usAssessment,
@@ -232,6 +368,7 @@ const getOverallAssessment = (airData) => {
   }
 
   const europeanAssessment = classifyEuropeanAqi(airData.european_aqi);
+
   if (europeanAssessment) {
     return {
       ...europeanAssessment,
@@ -249,33 +386,69 @@ const getOverallAssessment = (airData) => {
 
 const recommendationsFor = (label) => {
   switch (label) {
-    case "GOOD":
-      return {
-        summary: "Current air-quality index is in the good range.",
-        do: [
-          "Continue your usual outdoor activities.",
-          "Keep checking local conditions when planning long outdoor activities.",
-        ],
-        avoid: [
-          "Avoid smoke exposure and unnecessary vehicle idling, as these add to pollution.",
-        ],
-      };
     case "SATISFACTORY":
       return {
         summary:
-          "Most people can continue normal activities. Unusually sensitive people should pay attention to symptoms.",
+          "Air quality is satisfactory. Most people can continue their normal activities.",
         do: [
-          "Continue normal activities if you feel well.",
-          "People with asthma or other respiratory conditions should follow their care plan.",
+          "Continue normal outdoor activities.",
+          "Monitor air quality if you spend long periods outdoors.",
         ],
         avoid: [
-          "Avoid prolonged activity right beside busy roads or visible smoke.",
+          "Avoid unnecessary exposure to smoke, dust and vehicle exhaust.",
         ],
       };
-    case "MODERATE":
+
+    case "POOR":
       return {
         summary:
-          "Sensitive groups may be affected. Consider reducing prolonged or strenuous outdoor activity if symptoms occur.",
+          "Air pollution is elevated. Sensitive people should reduce prolonged outdoor exposure.",
+        do: [
+          "Reduce prolonged outdoor exercise.",
+          "Choose routes away from heavy traffic.",
+          "Keep indoor spaces ventilated when outdoor air is cleaner.",
+        ],
+        avoid: [
+          "Avoid strenuous outdoor activity.",
+          "Avoid areas with smoke, dust and heavy vehicle emissions.",
+        ],
+      };
+
+    case "VERY POOR":
+      return {
+        summary:
+          "Air quality is very poor. Reduce outdoor exposure, particularly for sensitive groups.",
+        do: [
+          "Prefer indoor activities in a cleaner-air environment.",
+          "Use a suitable HEPA air purifier if available.",
+          "Consider a well-fitted N95 or FFP2 respirator for particle pollution when outdoors.",
+        ],
+        avoid: [
+          "Avoid outdoor exercise.",
+          "Avoid smoke, dust and heavily polluted locations.",
+        ],
+      };
+
+    case "SEVERE":
+      return {
+        summary:
+          "Air pollution is severe. Everyone should take steps to reduce exposure.",
+        do: [
+          "Stay indoors in a cleaner-air environment where possible.",
+          "Keep windows closed when outdoor air is polluted.",
+          "Use an appropriate indoor air purifier if available.",
+          "Follow local public-health advisories.",
+        ],
+        avoid: [
+          "Avoid outdoor physical exertion.",
+          "Avoid smoke, dust and heavily polluted areas.",
+        ],
+      };
+
+    case "UNHEALTHY FOR SENSITIVE GROUPS":
+      return {
+        summary:
+          "Sensitive groups may be affected. Consider reducing prolonged or strenuous outdoor activity.",
         do: [
           "Choose less busy routes and take breaks during outdoor exercise.",
           "Keep prescribed reliever medication accessible if you have asthma, as directed by your clinician.",
@@ -284,10 +457,11 @@ const recommendationsFor = (label) => {
           "Avoid strenuous exercise near traffic, construction dust or smoke.",
         ],
       };
-    case "POOR":
+
+    case "UNHEALTHY":
       return {
         summary:
-          "Reduce exposure, especially if you are sensitive to air pollution.",
+          "Reduce outdoor exposure, especially if you are sensitive to air pollution.",
         do: [
           "Move exercise indoors or reschedule it for a time with better air quality.",
           "Keep doors and windows closed when outdoor pollution is high, if indoor air is cleaner.",
@@ -298,20 +472,35 @@ const recommendationsFor = (label) => {
           "Do not rely on a cloth or surgical mask for fine-particle protection.",
         ],
       };
-    case "VERY POOR / CRITICAL":
+
+    case "VERY UNHEALTHY":
       return {
         summary:
-          "Take stronger steps to reduce exposure and follow local public-health advice.",
+          "Health risks are increased. Take stronger steps to reduce exposure.",
         do: [
-          "Stay indoors in a cleaner-air room where possible and reduce physical exertion.",
-          "Use a well-fitted N95/FFP2-type respirator if you must be outdoors in particle pollution; it does not protect against gases.",
-          "Seek medical advice if you develop breathing difficulty, chest pain or worsening symptoms.",
+          "Stay indoors in a cleaner-air room where possible.",
+          "Reduce physical exertion.",
+          "Use a well-fitted N95 or FFP2 respirator if you must be outdoors in particle pollution. It does not protect against gases.",
+        ],
+        avoid: ["Avoid outdoor exercise, smoke and high-traffic areas."],
+      };
+
+    case "HAZARDOUS":
+      return {
+        summary:
+          "Air quality is hazardous. Everyone should reduce exposure and follow local public-health advice.",
+        do: [
+          "Stay indoors in a cleaner-air room.",
+          "Keep windows and doors closed when outdoor air is polluted.",
+          "Use an appropriate indoor air cleaner if available.",
+          "Seek medical advice for breathing difficulty or worsening symptoms.",
         ],
         avoid: [
-          "Avoid outdoor exercise, smoke and high-traffic areas.",
-          "Do not assume an ordinary face covering protects against all air pollutants.",
+          "Avoid outdoor activities and physical exertion.",
+          "Avoid smoke, dust and heavily polluted areas.",
         ],
       };
+
     default:
       return {
         summary:
@@ -339,6 +528,7 @@ function Air() {
   const [selectedParameter, setSelectedParameter] = useState(null);
 
   const normalizedSearch = search.trim().toLowerCase();
+
   const filteredLocations = normalizedSearch
     ? locations
         .filter((item) => item.loc.toLowerCase().includes(normalizedSearch))
@@ -347,6 +537,7 @@ function Air() {
 
   useEffect(() => {
     if (!location) return undefined;
+
     let ignore = false;
 
     const fetchData = async () => {
@@ -359,11 +550,14 @@ function Air() {
 
       try {
         const result = await getAirQuality(location.lat, location.long);
+
         if (ignore) return;
+
         setAirData(result.air);
         setWeatherData(result.weather);
       } catch {
         if (ignore) return;
+
         setAirData(null);
         setWeatherData(null);
         setError(
@@ -375,12 +569,14 @@ function Air() {
     };
 
     fetchData();
+
     return () => {
       ignore = true;
     };
   }, [location]);
 
   const assessment = useMemo(() => getOverallAssessment(airData), [airData]);
+
   const recommendations = useMemo(
     () => recommendationsFor(assessment.label),
     [assessment.label],
@@ -390,25 +586,42 @@ function Air() {
     () =>
       airFields.map((field) => {
         const value = airData?.[field.key];
-        const subIndex = airData?.[field.aqiKey];
-        const status = validNumber(subIndex) ? classifyUsAqi(subIndex) : null;
-        return { ...field, value, subIndex, status };
+        const subIndex = field.aqiKey ? airData?.[field.aqiKey] : null;
+
+        return {
+          ...field,
+          value,
+          subIndex,
+          status: classifyParameter(field, value, subIndex),
+        };
       }),
     [airData],
   );
 
   const mainDrivers = parameterStatuses.filter(
-    (item) => validNumber(item.subIndex) && Number(item.subIndex) > 50,
+    (item) =>
+      item.status &&
+      ((validNumber(item.status.rank) && item.status.rank >= 2) ||
+        (!validNumber(item.status.rank) &&
+          validNumber(item.subIndex) &&
+          Number(item.subIndex) > 50)),
   );
 
   const selectLocation = (item) => {
     const lat = Number(item.lat);
     const long = Number(item.long);
+
     if (!Number.isFinite(lat) || !Number.isFinite(long)) {
       setError("Invalid location coordinates.");
       return;
     }
-    setLocation({ name: item.loc, lat, long });
+
+    setLocation({
+      name: item.loc,
+      lat,
+      long,
+    });
+
     setSearch("");
     setShowSuggestions(false);
     setError("");
@@ -416,20 +629,29 @@ function Air() {
 
   const handleSearch = (event) => {
     event.preventDefault();
+
     const found = locations.find(
       (item) => item.loc.toLowerCase() === normalizedSearch,
     );
+
     if (!found) {
       setError("Please select a valid location from the suggestions.");
       return;
     }
+
     selectLocation(found);
   };
 
   const renderParameterCard = (item) => (
     <button
       type="button"
-      className={`air-parameter-card ${item.status ? levelClass(item.status.label) : "unrated"} ${validNumber(item.subIndex) && Number(item.subIndex) > 100 ? "driver" : ""}`}
+      className={`air-parameter-card ${
+        item.status ? levelClass(item.status.label) : "unrated"
+      } ${
+        validNumber(item.subIndex) && Number(item.subIndex) > 100
+          ? "driver"
+          : ""
+      }`}
       key={item.key}
       onClick={() => setSelectedParameter(item)}
       aria-label={`View information about ${item.label}`}
@@ -440,21 +662,35 @@ function Air() {
           i
         </span>
       </span>
+
       <strong className="air-card-value">
         {validNumber(item.value)
-          ? `${Number(item.value).toLocaleString(undefined, { maximumFractionDigits: 2 })}${item.unit ? ` ${item.unit}` : ""}`
+          ? `${Number(item.value).toLocaleString(undefined, {
+              maximumFractionDigits: 2,
+            })}${item.unit ? ` ${item.unit}` : ""}`
           : "N/A"}
       </strong>
+
       <span className="air-card-status">
         {item.status
-          ? `${item.status.label} · AQI ${item.subIndex}`
-          : "Reading only · no sub-index"}
+          ? item.status.standard
+            ? `${item.status.label} · CPCB indicative`
+            : item.key === "uv_index" ||
+                item.key === "european_aqi" ||
+                item.key === "us_aqi"
+              ? item.status.label
+              : `${item.status.label} · AQI ${item.subIndex}`
+          : validNumber(item.value)
+            ? "Reading available · No health category"
+            : "Data unavailable"}
       </span>
+
       <span className="air-card-hint">Tap for health information</span>
     </button>
   );
 
   const timestamp = getOpenMeteoTimestamp(airData);
+
   const updatedAt = timestamp
     ? timestamp.toLocaleString()
     : "Timestamp not supplied";
@@ -464,12 +700,15 @@ function Air() {
       <section className="air-hero">
         <div className="air-hero-copy">
           <span className="air-eyebrow">ECOSENTINEL · PERSONAL HEALTH</span>
+
           <h1>Air Quality</h1>
+
           <p>
             Understand the air around you and take practical steps to protect
             your health.
           </p>
         </div>
+
         <div className="air-hero-decoration" aria-hidden="true" />
       </section>
 
@@ -491,6 +730,7 @@ function Air() {
               }}
               onFocus={() => setShowSuggestions(true)}
             />
+
             {showSuggestions && normalizedSearch && (
               <div className="air-suggestions">
                 {filteredLocations.length ? (
@@ -510,6 +750,7 @@ function Air() {
               </div>
             )}
           </div>
+
           <button className="air-search-button" type="submit">
             Search Location
           </button>
@@ -519,13 +760,16 @@ function Air() {
       <section className="air-location">
         <div className="air-location-info">
           <span className="air-location-label">MONITORING LOCATION</span>
+
           <h2>{location?.name || "Select a location"}</h2>
+
           {location && (
             <p>
               Latitude {location.lat} · Longitude {location.long}
             </p>
           )}
         </div>
+
         {airData && (
           <div className="air-updated">
             <span>Last data timestamp</span>
@@ -539,6 +783,7 @@ function Air() {
           {error}
         </div>
       )}
+
       {loading && (
         <div className="air-message loading" role="status">
           Loading air-quality and weather readings...
@@ -550,7 +795,9 @@ function Air() {
           <div className="air-empty-icon" aria-hidden="true">
             🌿
           </div>
+
           <h3>Select a location to begin</h3>
+
           <p>
             Choose a location to see the latest available air-quality readings
             and health guidance.
@@ -563,21 +810,26 @@ function Air() {
           <section className={`air-overall ${levelClass(assessment.label)}`}>
             <div className="air-overall-main">
               <span className="air-section-tag">OVERALL AIR QUALITY</span>
+
               <div className="air-overall-heading">
                 <h2>{assessment.label}</h2>
+
                 {validNumber(assessment.indexValue) && (
                   <span className="air-index-pill">
                     {assessment.indexName}: {assessment.indexValue}
                   </span>
                 )}
               </div>
+
               <p>{assessment.description || assessment.reason}</p>
+
               <small>
                 {assessment.indexName
                   ? `Assessment based on the ${assessment.indexName} supplied by Open-Meteo.`
                   : "An overall status is not assigned without a valid air-quality index."}
               </small>
             </div>
+
             <div className="air-overall-symbol" aria-hidden="true">
               {assessment.label === "GOOD"
                 ? "✓"
@@ -591,28 +843,34 @@ function Air() {
             <div className="air-section-heading">
               <div>
                 <span className="air-section-tag">POLLUTANT READINGS</span>
+
                 <h2>Important Parameters</h2>
+
                 <p>
                   Tap any parameter to understand what it measures and why it
                   matters.
                 </p>
               </div>
+
               <span className="air-count-label">
                 Showing {showAll ? airFields.length : 5} of {airFields.length}
               </span>
             </div>
+
             <div className="air-grid">
               {(showAll
                 ? parameterStatuses
                 : parameterStatuses.slice(0, 5)
               ).map(renderParameterCard)}
             </div>
+
             <button
               className="air-expand-button"
               type="button"
               onClick={() => setShowAll((current) => !current)}
             >
-              {showAll ? "Show important parameters" : "View all parameters"}
+              {showAll ? "Show fewer parameters" : "View all parameters"}
+
               <span aria-hidden="true">{showAll ? "−" : "+"}</span>
             </button>
           </section>
@@ -621,13 +879,17 @@ function Air() {
             <div className="air-section-heading">
               <div>
                 <span className="air-section-tag">WHAT NEEDS ATTENTION</span>
+
                 <h2>Main Health Concerns</h2>
+
                 <p>
-                  Pollutants with a supplied pollutant-specific US AQI sub-index
-                  above the Good range.
+                  Pollutants classified as Moderate or worse using available
+                  CPCB-based concentration categories or pollutant-specific AQI
+                  readings.
                 </p>
               </div>
             </div>
+
             {mainDrivers.length ? (
               <div className="air-driver-list">
                 {mainDrivers.map((item) => (
@@ -636,7 +898,8 @@ function Air() {
                       <strong>{item.label}</strong>
                       <span>{item.concern}</span>
                     </div>
-                    <b>AQI {item.subIndex}</b>
+
+                    <b>{item.status.label}</b>
                   </div>
                 ))}
               </div>
@@ -653,25 +916,33 @@ function Air() {
             <div className="air-section-heading">
               <div>
                 <span className="air-section-tag">HEALTH PROTECTION</span>
+
                 <h2>What Can You Do?</h2>
+
                 <p>{recommendations.summary}</p>
               </div>
             </div>
+
             <div className="air-advice-grid">
               <div className="air-advice-card do-card">
                 <h3>
-                  <span aria-hidden="true">✓</span> Recommended actions
+                  <span aria-hidden="true">✓</span>
+                  Recommended actions
                 </h3>
+
                 <ul>
                   {recommendations.do.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
               </div>
+
               <div className="air-advice-card avoid-card">
                 <h3>
-                  <span aria-hidden="true">!</span> What to avoid
+                  <span aria-hidden="true">!</span>
+                  What to avoid
                 </h3>
+
                 <ul>
                   {recommendations.avoid.map((item) => (
                     <li key={item}>{item}</li>
@@ -679,8 +950,10 @@ function Air() {
                 </ul>
               </div>
             </div>
+
             <div className="air-sensitive-note">
               <strong>People who may need extra care</strong>
+
               <p>
                 Children, older adults, pregnant people, and people with asthma
                 or heart or lung conditions may be more sensitive to air
@@ -694,17 +967,21 @@ function Air() {
             <div className="air-section-heading">
               <div>
                 <span className="air-section-tag">LOCAL CONDITIONS</span>
+
                 <h2>Weather Conditions</h2>
+
                 <p>
                   Weather measurements are shown separately and are not averaged
                   into the air-quality index.
                 </p>
               </div>
             </div>
+
             <div className="air-weather-grid">
               {weatherFields.map(([label, key, unit]) => (
                 <div className="air-weather-card" key={key}>
                   <span>{label}</span>
+
                   <strong>
                     {validNumber(weatherData?.[key])
                       ? `${weatherData[key]}${unit ? ` ${unit}` : ""}`
@@ -729,8 +1006,9 @@ function Air() {
           className="air-modal-backdrop"
           role="presentation"
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget)
+            if (event.target === event.currentTarget) {
               setSelectedParameter(null);
+            }
           }}
         >
           <section
@@ -747,26 +1025,39 @@ function Air() {
             >
               ×
             </button>
+
             <span className="air-section-tag">PARAMETER INFORMATION</span>
+
             <h2 id="air-modal-title">{selectedParameter.label}</h2>
+
             <p>{selectedParameter.description}</p>
+
             <h3>Why it matters for health</h3>
+
             <p>{selectedParameter.concern}</p>
+
             <h3>Practical step</h3>
+
             <p>{selectedParameter.action}</p>
+
             <div className="air-modal-reading">
               <span>Current reported reading</span>
+
               <strong>
                 {validNumber(selectedParameter.value)
-                  ? `${selectedParameter.value} ${selectedParameter.unit}`
+                  ? `${selectedParameter.value}${
+                      selectedParameter.unit ? ` ${selectedParameter.unit}` : ""
+                    }`
                   : "Unavailable"}
               </strong>
+
               {validNumber(selectedParameter.subIndex) && (
                 <span>
                   Pollutant-specific US AQI: {selectedParameter.subIndex}
                 </span>
               )}
             </div>
+
             <small>
               Where no pollutant-specific AQI is supplied, this page does not
               invent a health category from the concentration alone.
