@@ -1,0 +1,55 @@
+{
+  "ranges": [
+    {
+      "min": 81,
+      "max": 100,
+      "label": "GOOD",
+      "dont": [
+        "Do not interpret this screening score as an official CPCB water class.",
+        "Do not assume the water is safe to drink, bathe in or use for fishing without the required tests.",
+        "Do not dump solid waste, sewage or chemicals into the water body."
+      ]
+    },
+    {
+      "min": 61,
+      "max": 80,
+      "label": "MODERATE",
+      "dont": [
+        "Do not ignore small but repeated changes in pH or dissolved oxygen.",
+        "Do not discharge untreated wastewater into the water body.",
+        "Do not make drinking-water or bathing decisions from this score alone."
+      ]
+    },
+    {
+      "min": 41,
+      "max": 60,
+      "label": "POOR",
+      "dont": [
+        "Avoid direct contact with visibly polluted water until it has been assessed.",
+        "Do not use boiling as a method to remove dissolved chemical pollutants or heavy metals.",
+        "Do not assume missing measurements are zero or within limits."
+      ]
+    },
+    {
+      "min": 21,
+      "max": 40,
+      "label": "VERY POOR",
+      "dont": [
+        "Do not swim, bathe or allow recreational contact with suspected polluted water.",
+        "Do not use the score as a substitute for laboratory confirmation.",
+        "Do not attempt to collect samples from unsafe locations or enter polluted drains."
+      ]
+    },
+    {
+      "min": 1,
+      "max": 20,
+      "label": "CRITICAL",
+      "dont": [
+        "Do not allow direct human or animal contact with suspected contaminated water.",
+        "Do not use the water for drinking, cooking or household purposes based on this screening.",
+        "Do not delay reporting the result to the responsible authority.",
+        "Do not handle unknown wastewater or chemical discharges."
+      ]
+    }
+  ]
+}

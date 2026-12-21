@@ -1,0 +1,157 @@
+
+[
+  {
+    "id": 1,
+    "min": 81,
+    "max": 100,
+    "recommendation": "Enjoy normal outdoor activities and maintain your daily routine."
+  },
+  {
+    "id": 2,
+    "min": 81,
+    "max": 100,
+    "recommendation": "Go for outdoor walks, jogging or cycling."
+  },
+  {
+    "id": 3,
+    "min": 81,
+    "max": 100,
+    "recommendation": "Keep your surroundings clean to minimize dust accumulation."
+  },
+  {
+    "id": 4,
+    "min": 81,
+    "max": 100,
+    "recommendation": "Maintain good ventilation in your home."
+  },
+  {
+    "id": 5,
+    "min": 81,
+    "max": 100,
+    "recommendation": "Continue monitoring air quality for sudden changes."
+  },
+
+  {
+    "id": 6,
+    "min": 61,
+    "max": 80,
+    "recommendation": "Prefer outdoor activities during periods of lower pollution."
+  },
+  {
+    "id": 7,
+    "min": 61,
+    "max": 80,
+    "recommendation": "Take regular breaks during prolonged outdoor activities."
+  },
+  {
+    "id": 8,
+    "min": 61,
+    "max": 80,
+    "recommendation": "Choose routes away from busy roads and traffic."
+  },
+  {
+    "id": 9,
+    "min": 61,
+    "max": 80,
+    "recommendation": "Keep monitoring air quality throughout the day."
+  },
+  {
+    "id": 10,
+    "min": 61,
+    "max": 80,
+    "recommendation": "Sensitive individuals should reduce prolonged outdoor exposure."
+  },
+
+  {
+    "id": 11,
+    "min": 41,
+    "max": 60,
+    "recommendation": "Reduce prolonged outdoor exposure, especially during peak traffic hours."
+  },
+  {
+    "id": 12,
+    "min": 41,
+    "max": 60,
+    "recommendation": "Prefer indoor exercise instead of strenuous outdoor workouts."
+  },
+  {
+    "id": 13,
+    "min": 41,
+    "max": 60,
+    "recommendation": "Keep indoor spaces ventilated when outdoor air is cleaner."
+  },
+  {
+    "id": 14,
+    "min": 41,
+    "max": 60,
+    "recommendation": "Consider using a suitable air purifier indoors."
+  },
+  {
+    "id": 15,
+    "min": 41,
+    "max": 60,
+    "recommendation": "People with respiratory conditions should follow their healthcare provider's advice."
+  },
+
+  {
+    "id": 16,
+    "min": 21,
+    "max": 40,
+    "recommendation": "Prefer staying indoors in a cleaner-air environment."
+  },
+  {
+    "id": 17,
+    "min": 21,
+    "max": 40,
+    "recommendation": "Use a HEPA air purifier if available."
+  },
+  {
+    "id": 18,
+    "min": 21,
+    "max": 40,
+    "recommendation": "Keep doors and windows closed when outdoor air is polluted and indoor air is cleaner."
+  },
+  {
+    "id": 19,
+    "min": 21,
+    "max": 40,
+    "recommendation": "Use a well-fitted N95 or FFP2 respirator when outdoor particle exposure cannot be avoided."
+  },
+  {
+    "id": 20,
+    "min": 21,
+    "max": 40,
+    "recommendation": "Follow local air-quality and public-health advisories."
+  },
+
+  {
+    "id": 21,
+    "min": 1,
+    "max": 20,
+    "recommendation": "Stay indoors in a cleaner-air environment whenever possible."
+  },
+  {
+    "id": 22,
+    "min": 1,
+    "max": 20,
+    "recommendation": "Keep windows and doors closed when outdoor air is polluted."
+  },
+  {
+    "id": 23,
+    "min": 1,
+    "max": 20,
+    "recommendation": "Use an appropriate indoor air purifier if available."
+  },
+  {
+    "id": 24,
+    "min": 1,
+    "max": 20,
+    "recommendation": "Keep prescribed respiratory medication accessible if applicable."
+  },
+  {
+    "id": 25,
+    "min": 1,
+    "max": 20,
+    "recommendation": "Seek medical attention if you experience severe breathing difficulty or chest pain."
+  }
+]

@@ -12,6 +12,8 @@
   box-sizing: border-box;
 }
 
+/* Header */
+
 .water-location-header {
   position: relative;
   overflow: hidden;
@@ -59,6 +61,8 @@
   font-size: 14px;
   line-height: 1.7;
 }
+
+/* Search */
 
 .water-search-container {
   position: relative;
@@ -130,6 +134,8 @@
   cursor: not-allowed;
 }
 
+/* Search Suggestions */
+
 .water-suggestions {
   position: absolute;
   top: calc(100% + 6px);
@@ -182,11 +188,29 @@
   font-size: 14px;
 }
 
-.water-error-message {
-  margin: 12px 0 0;
-  color: #b91c1c;
-  font-size: 13px;
+/* Messages */
+
+.water-message {
+  padding: 14px 18px;
+  margin: 12px 0;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
 }
+
+.water-message.error {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.water-message.loading {
+  border: 1px solid #bae6fd;
+  background: #f0f9ff;
+  color: #075985;
+}
+
+/* Location */
 
 .water-location {
   display: flex;
@@ -245,6 +269,8 @@
   font-size: 14px;
 }
 
+/* Empty State */
+
 .water-empty-state {
   padding: 55px 20px;
   border: 1px dashed #c5dfe7;
@@ -265,7 +291,7 @@
   font-size: 34px;
 }
 
-.water-empty-state h2 {
+.water-empty-state h3 {
   margin: 0 0 12px;
   color: #164e63;
   font-size: 21px;
@@ -279,44 +305,145 @@
   line-height: 1.8;
 }
 
+/* EcoSentinel Assessment */
+
 .water-assessment {
   display: flex;
-  align-items: flex-start;
-  gap: 18px;
-  padding: 25px;
-  margin-bottom: 26px;
-  border: 1px solid #f5d9a7;
-  border-left: 5px solid #d97706;
-  border-radius: 16px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 32px;
+  margin: 24px 0;
+  border: 1px solid #bfdbfe;
+  border-radius: 18px;
+  background: #eff6ff;
+}
+
+.water-assessment-main {
+  min-width: 0;
+}
+
+.water-assessment h2 {
+  margin: 10px 0;
+  color: #164e63;
+  font-size: 22px;
+}
+
+.water-assessment p {
+  line-height: 1.7;
+}
+
+.water-assessment small {
+  display: block;
+  margin-top: 12px;
+  line-height: 1.6;
+  color: #526b79;
+}
+
+.water-assessment-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.water-score-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 14px 0;
+}
+
+.water-score-row strong {
+  font-size: 1.8rem;
+  line-height: 1.2;
+  color: #164e63;
+}
+
+.water-score-row span {
+  color: #647b89;
+  font-size: 13px;
+}
+
+/* Score Status Colors */
+
+.water-assessment.good {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  border-left: 5px solid #16a34a;
+}
+
+.water-assessment.good h2,
+.water-assessment.good .water-score-row strong {
+  color: #166534;
+}
+
+.water-assessment.moderate {
   background: #fffbeb;
+  border-color: #fde68a;
+  border-left: 5px solid #d97706;
+}
+
+.water-assessment.moderate h2,
+.water-assessment.moderate .water-score-row strong {
+  color: #92400e;
+}
+
+.water-assessment.poor {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  border-left: 5px solid #ea580c;
+}
+
+.water-assessment.poor h2,
+.water-assessment.poor .water-score-row strong {
+  color: #9a3412;
+}
+
+.water-assessment.very-poor {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  border-left: 5px solid #e11d48;
+}
+
+.water-assessment.very-poor h2,
+.water-assessment.very-poor .water-score-row strong {
+  color: #9f1239;
+}
+
+.water-assessment.critical {
+  background: #fef2f2;
+  border-color: #fecaca;
+  border-left: 5px solid #dc2626;
+}
+
+.water-assessment.critical h2,
+.water-assessment.critical .water-score-row strong {
+  color: #991b1b;
+}
+
+.water-assessment.insufficient-data {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  border-left: 5px solid #64748b;
+}
+
+.water-assessment.insufficient-data h2,
+.water-assessment.insufficient-data .water-score-row strong {
+  color: #334155;
 }
 
 .water-assessment-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #fef3c7;
-  color: #b45309;
-  font-size: 22px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #0e7490;
+  font-size: 25px;
   font-weight: 800;
-}
-
-.water-assessment h2 {
-  margin: 0 0 10px;
-  color: #92400e;
-  font-size: 19px;
-  line-height: 1.4;
-}
-
-.water-assessment p {
-  margin: 0;
-  color: #785b32;
-  font-size: 14px;
-  line-height: 1.7;
 }
 
 .water-panel-label {
@@ -327,6 +454,8 @@
   font-weight: 700;
   letter-spacing: 1.5px;
 }
+
+/* Monitoring Panel */
 
 .water-monitoring-panel {
   padding: 30px;
@@ -357,11 +486,23 @@
 }
 
 .water-panel-heading p {
-  margin: 0;
+  margin: 8px 0 0;
   color: #647b89;
   font-size: 14px;
   line-height: 1.7;
 }
+
+.water-count-label {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: #ecfeff;
+  color: #0e7490;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Parameter Cards */
 
 .water-quality-grid {
   display: grid;
@@ -473,24 +614,42 @@
   font-weight: 700;
 }
 
-.water-quality-card.no-reading {
+.water-card-hint {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 10px;
+  color: #647b89;
+  font-size: 11px;
+}
+
+/* Unrated Parameter Cards */
+
+.water-quality-card.unrated {
   background: linear-gradient(145deg, #f8fafc, #eef2f7);
   border-color: #dce5eb;
 }
 
-.water-quality-card.no-reading::before {
+.water-quality-card.unrated::before {
   background: #94a3b8;
 }
 
-.water-quality-card.no-reading strong {
-  margin: 22px 0 13px;
+.water-quality-card.unrated strong {
   color: #64748b;
-  font-size: 18px;
 }
 
-.water-quality-card.no-reading .water-info-mark {
+.water-quality-card.unrated .water-info-mark {
   border-color: #b6c3ce;
   color: #64748b;
+}
+
+.water-quality-card.outside-screening-range::before,
+.water-quality-card.low-dissolved-oxygen::before {
+  background: #dc2626;
+}
+
+.water-quality-card.below-highest-screening-anchor::before {
+  background: #d97706;
 }
 
 .water-expand-btn {
@@ -498,8 +657,8 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  width: 20%;
-  min-width: 0;
+  width: 220px;
+  max-width: 100%;
   padding: 14px;
   margin: 22px auto 0;
   border: 1px solid #0e7490;
@@ -523,26 +682,17 @@
   line-height: 1;
 }
 
+/* Concerns Section */
+
 .water-concerns-section {
   width: 100%;
   min-height: 180px;
   padding: 28px 30px;
   margin: 30px 0;
-  background: #ffffff;
+  background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 18px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-}
-
-.water-health-section {
-  padding: 30px;
-  margin: 0 0 28px;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.8);
-  box-shadow: 0 12px 35px rgba(14, 116, 144, 0.07);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
 .water-section-heading {
@@ -567,6 +717,71 @@
   color: #647b89;
   font-size: 14px;
   line-height: 1.7;
+}
+
+.water-driver-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.water-driver-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 17px 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.water-driver-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.water-driver-item strong {
+  color: #164e63;
+  font-size: 14px;
+}
+
+.water-driver-item span {
+  color: #647b89;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.water-driver-item b {
+  flex-shrink: 0;
+  color: #b45309;
+  font-size: 11px;
+  text-align: right;
+}
+
+.water-no-drivers {
+  margin: 0;
+  padding: 15px;
+  border-radius: 10px;
+  background: #f0fdff;
+  color: #526b79;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Recommendations */
+
+.water-health-section {
+  padding: 30px;
+  margin: 0 0 28px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 12px 35px rgba(14, 116, 144, 0.07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .water-advice-grid {
@@ -639,6 +854,8 @@
   color: #795548;
 }
 
+/* Water Use Caution */
+
 .water-sensitive-note {
   padding: 21px 24px;
   margin-top: 20px;
@@ -662,6 +879,8 @@
   line-height: 1.7;
 }
 
+/* Disclaimer */
+
 .water-disclaimer {
   padding: 17px 20px;
   margin: 35px 0 0;
@@ -672,6 +891,8 @@
   font-size: 12px;
   line-height: 1.8;
 }
+
+/* Parameter Information Modal */
 
 .water-modal-backdrop {
   position: fixed;
@@ -706,6 +927,7 @@
     opacity: 0;
     transform: translateY(12px) scale(0.98);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -781,6 +1003,15 @@
   line-height: 1.8;
 }
 
+.water-parameter-modal small {
+  display: block;
+  margin-top: 18px;
+  color: #647b89;
+  line-height: 1.6;
+}
+
+/* Responsive: Tablet */
+
 @media (max-width: 1024px) {
   .water-section {
     padding: 28px 24px 45px;
@@ -795,6 +1026,8 @@
     gap: 15px;
   }
 }
+
+/* Responsive: Mobile */
 
 @media (max-width: 768px) {
   .water-section {
@@ -857,6 +1090,8 @@
   }
 }
 
+/* Responsive: Small Mobile */
+
 @media (max-width: 480px) {
   .water-section {
     padding: 14px 10px 28px;
@@ -886,6 +1121,10 @@
 
   .water-location-info h2 {
     font-size: 23px;
+  }
+
+  .water-location-details {
+    max-width: 110px;
   }
 
   .water-monitoring-panel,
@@ -936,6 +1175,10 @@
     font-size: 17px;
   }
 
+  .water-score-row strong {
+    font-size: 1.5rem;
+  }
+
   .water-advice-card {
     padding: 18px 14px;
   }
@@ -951,18 +1194,39 @@
   .water-parameter-modal h2 {
     font-size: 21px;
   }
+
+  .water-driver-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .water-driver-item b {
+    text-align: left;
+  }
 }
+
+/* Very Small Screens */
 
 @media (max-width: 340px) {
   .water-quality-grid {
     grid-template-columns: 1fr;
   }
+
+  .water-location {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
+
+/* Keyboard Accessibility */
 
 .water-section button:focus-visible {
   outline: 3px solid #67e8f9;
   outline-offset: 3px;
 }
+
+/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
   .water-section *,
@@ -971,177 +1235,5 @@
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-
-.water-assessment {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  padding: 28px 32px;
-  margin: 24px 0;
-  border-radius: 18px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-}
-
-.water-assessment h2 {
-  margin: 10px 0;
-}
-
-.water-assessment p {
-  line-height: 1.7;
-}
-
-.water-assessment small {
-  display: block;
-  margin-top: 12px;
-  line-height: 1.6;
-}
-
-.water-assessment-icon {
-  font-size: 34px;
-  font-weight: 700;
-}
-
-.water-assessment.no-listed-exceedance,
-.water-quality-card.acceptable,
-.water-quality-card.within-range {
-  background: #f0fdf4;
-  border-color: #bbf7d0;
-}
-
-.water-assessment.above-acceptable,
-.water-quality-card.above-acceptable {
-  background: #fffbeb;
-  border-color: #fde68a;
-}
-
-.water-assessment.potential-concern,
-.water-assessment.insufficient-data,
-.water-assessment.above-permissible,
-.water-assessment.exceeds-limit,
-.water-assessment.out-of-range,
-.water-quality-card.above-permissible,
-.water-quality-card.exceeds-limit,
-.water-quality-card.out-of-range {
-  background: #fef2f2;
-  border-color: #fecaca;
-}
-
-.water-quality-card.unrated {
-  background: #f8fafc;
-  border-color: #e2e8f0;
-}
-
-.water-quality-card {
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.water-quality-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-}
-
-.water-card-value {
-  display: block;
-  margin: 18px 0 10px;
-  font-size: 23px;
-}
-
-.water-card-hint {
-  display: block;
-  margin-top: 12px;
-  font-size: 12px;
-  opacity: 0.7;
-}
-
-.water-count-label {
-  white-space: nowrap;
-  font-size: 13px;
-}
-
-.water-concerns-section {
-  margin: 36px 0;
-}
-
-.water-driver-list {
-  display: grid;
-  gap: 14px;
-}
-
-.water-driver-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 20px;
-  padding: 18px 20px;
-  background: #fff7ed;
-  border: 1px solid #fed7aa;
-  border-radius: 14px;
-}
-
-.water-driver-item div {
-  display: grid;
-  gap: 8px;
-}
-
-.water-driver-item span {
-  line-height: 1.6;
-}
-
-.water-driver-item b {
-  white-space: nowrap;
-  font-size: 12px;
-}
-
-.water-no-drivers {
-  padding: 20px;
-  background: #f8fafc;
-  border-radius: 14px;
-  line-height: 1.7;
-}
-
-.water-message {
-  padding: 14px 18px;
-  margin: 16px 0;
-  border-radius: 12px;
-}
-
-.water-message.error {
-  background: #fef2f2;
-  color: #b91c1c;
-}
-
-.water-message.loading {
-  background: #eff6ff;
-  color: #1d4ed8;
-}
-
-.water-modal-reading {
-  display: grid;
-  gap: 8px;
-  padding: 16px;
-  margin: 18px 0;
-  background: #f0fdfa;
-  border-radius: 12px;
-}
-
-@media (max-width: 600px) {
-  .water-assessment {
-    align-items: flex-start;
-    padding: 22px;
-  }
-
-  .water-driver-item {
-    flex-direction: column;
-  }
-
-  .water-count-label {
-    display: none;
   }
 }

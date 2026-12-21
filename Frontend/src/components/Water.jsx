@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import { getWaterQuality } from "../api/waterApi";
 import "../css/water.css";
@@ -9,146 +8,182 @@ const waterFields = [
     key: "ph",
     unit: "",
     meaning: "pH describes how acidic or alkaline the water is.",
-    health: "pH is mainly an operational and acceptability indicator. An unusual value can affect taste, corrosion, and how other substances behave in water.",
-    action: "If the result is outside the applicable drinking-water range, use a verified alternative source for drinking and cooking until the water has been assessed.",
+    health:
+      "pH is an important surface-water indicator. Values outside the selected CPCB designated-use screening range may affect aquatic conditions and how other substances behave in water.",
+    action:
+      "Confirm unusual pH readings with a fresh sample and investigate possible pollution sources."
   },
   {
     label: "Total Dissolved Solids (TDS)",
     key: "tds",
     unit: "mg/L",
     meaning: "TDS estimates the combined amount of dissolved substances in water.",
-    health: "TDS alone does not identify which substances are present and cannot establish whether water is safe to drink.",
-    action: "If TDS is unusually high or has changed suddenly, arrange testing for the individual dissolved substances rather than relying on TDS alone.",
+    health:
+      "TDS alone does not identify which substances are present and cannot establish whether surface water is safe for a particular use.",
+    action:
+      "If TDS is unusually high or has changed suddenly, arrange testing for individual dissolved substances."
   },
   {
     label: "Nitrate Nitrogen",
     key: "nitrateNitrogen",
     unit: "mg/L",
-    meaning: "Nitrate nitrogen indicates the amount of nitrogen present in the form of nitrate.",
-    health: "High nitrate in drinking water can be particularly harmful to infants, including by increasing the risk of methemoglobinemia (blue-baby syndrome).",
-    action: "If nitrate may exceed the applicable limit, do not use the water to prepare infant formula. Use a verified safe source and arrange confirmatory testing. Boiling does not remove nitrate.",
+    meaning:
+      "Nitrate nitrogen indicates the amount of nitrogen present in the form of nitrate.",
+    health:
+      "Elevated nitrate can indicate nutrient pollution and may contribute to excessive aquatic plant and algal growth.",
+    action:
+      "Confirm elevated results and investigate agricultural runoff, sewage, or other possible sources."
   },
   {
     label: "Chloride",
     key: "chloride",
     unit: "mg/L",
-    meaning: "Chloride is a naturally occurring dissolved ion that can also enter water through human activities.",
-    health: "Chloride is often used as an indicator of salinity and water acceptability. A chloride result by itself does not determine whether water is safe.",
-    action: "If levels are elevated, confirm the result and investigate the source. Consider a tested alternative for drinking and cooking if the water has changed noticeably.",
+    meaning:
+      "Chloride is a naturally occurring dissolved ion that can also enter water through human activities.",
+    health:
+      "Chloride can help indicate salinity and changes in the water's chemical composition.",
+    action:
+      "Confirm elevated readings and investigate possible saline discharge or other sources."
   },
   {
     label: "Dissolved Oxygen",
     key: "dissolvedOxygen",
     unit: "mg/L",
     meaning: "Dissolved oxygen measures the oxygen present in water.",
-    health: "It is useful for understanding aquatic conditions, but it is not a direct test of whether water is safe for people to drink.",
-    action: "Do not use dissolved oxygen alone to decide whether water is suitable for drinking, bathing, or other household uses.",
+    health:
+      "Dissolved oxygen is important for aquatic life. Low values can indicate stress for fish and other organisms and may be associated with organic pollution.",
+    action:
+      "Confirm low dissolved-oxygen readings and investigate possible sewage, organic waste, or stagnant-water conditions."
   },
   {
     label: "Total Hardness",
     key: "totalHardness",
     unit: "mg/L",
     meaning: "Total hardness mainly reflects dissolved calcium and magnesium.",
-    health: "Hardness mostly affects scaling, soap use, and taste. It is not, by itself, a complete measure of drinking-water safety.",
-    action: "If hardness is high, check for scale build-up and follow appliance or treatment-system guidance. Do not assume softening makes contaminated water safe.",
+    health:
+      "Hardness describes mineral content but does not independently establish overall surface-water quality.",
+    action:
+      "Interpret hardness alongside other measurements and the intended water use."
   },
   {
     label: "Calcium Hardness",
     key: "calciumHardness",
     unit: "mg/L",
-    meaning: "Calcium hardness estimates the contribution of calcium to water hardness.",
-    health: "It helps describe mineral content and scaling potential; it does not identify microbial or chemical contamination on its own.",
-    action: "Interpret this together with total hardness and a complete water test, not as a stand-alone safety result.",
+    meaning:
+      "Calcium hardness estimates the contribution of calcium to water hardness.",
+    health:
+      "It helps describe mineral content and does not identify microbial or chemical contamination on its own.",
+    action:
+      "Interpret this together with total hardness and a broader water-quality test."
   },
   {
     label: "Magnesium Hardness",
     key: "magnesiumHardness",
     unit: "mg/L",
-    meaning: "Magnesium hardness estimates the contribution of magnesium to water hardness.",
-    health: "It helps describe mineral content. A single magnesium-hardness value cannot establish whether water is safe to drink.",
-    action: "Interpret this with the other water-quality results and the applicable standard for the intended water use.",
+    meaning:
+      "Magnesium hardness estimates the contribution of magnesium to water hardness.",
+    health:
+      "It helps describe mineral content but cannot establish whether water is suitable for a particular use.",
+    action:
+      "Interpret this with the other water-quality results and applicable surface-water criteria."
   },
   {
     label: "Iron",
     key: "iron",
     unit: "mg/L",
-    meaning: "Iron can occur naturally in groundwater or enter water through corrosion and other sources.",
-    health: "Iron commonly affects colour, taste, staining, and acceptability. Its presence can also indicate a need to investigate the source or plumbing.",
-    action: "If water is rusty, discoloured, or has an unusual taste, use a verified alternative for drinking and cooking while the source is checked.",
+    meaning:
+      "Iron can occur naturally or enter water through industrial discharges and corrosion.",
+    health:
+      "Iron can affect colour and may indicate a need to investigate the source when concentrations are elevated.",
+    action:
+      "Confirm elevated readings and investigate natural or human-related sources."
   },
   {
     label: "Zinc",
     key: "zinc",
     unit: "mg/L",
-    meaning: "Zinc is a mineral that can enter water naturally or from plumbing materials.",
-    health: "At elevated levels it can affect taste and may cause gastrointestinal effects. The result should be compared with the relevant standard.",
-    action: "If the value is above the applicable limit, confirm it with a qualified laboratory and use a tested alternative source for drinking and cooking.",
+    meaning:
+      "Zinc is a metal that can enter water naturally or through industrial activity.",
+    health:
+      "Elevated zinc can affect aquatic organisms; interpretation depends on concentration and local conditions.",
+    action:
+      "Confirm elevated readings with a qualified laboratory and investigate possible discharge sources."
   },
   {
     label: "Lead",
     key: "lead",
     unit: "mg/L",
-    meaning: "Lead is a toxic metal that may enter water from plumbing, fittings, or environmental contamination.",
-    health: "Lead exposure is harmful, especially for children and during pregnancy. No level of lead exposure is considered risk-free.",
-    action: "If lead is detected or suspected, use a verified lead-safe alternative for drinking, cooking, and preparing infant formula. Boiling does not remove lead; seek professional testing and plumbing advice.",
+    meaning:
+      "Lead is a toxic metal that may enter water through industrial or other environmental contamination.",
+    health:
+      "Lead is toxic to people and wildlife. A result should be assessed by a qualified laboratory and relevant authority.",
+    action:
+      "Report confirmed or suspected lead contamination to the relevant environmental authority and avoid contact with affected water."
   },
   {
     label: "Cadmium",
     key: "cadmium",
     unit: "mg/L",
-    meaning: "Cadmium is a toxic metal that can enter water through industrial or geological sources.",
-    health: "Long-term exposure can harm the kidneys and bones. A measured result should be assessed against the applicable drinking-water limit.",
-    action: "If cadmium is detected above the relevant limit, stop using that source for drinking and cooking and use a verified alternative while confirming the result.",
+    meaning:
+      "Cadmium is a toxic metal that can enter water through industrial or geological sources.",
+    health:
+      "Cadmium can harm aquatic organisms and may accumulate in the environment.",
+    action:
+      "Confirm detected cadmium and report suspected contamination to the relevant authority."
   },
   {
     label: "Chromium",
     key: "chromium",
     unit: "mg/L",
-    meaning: "Chromium is a metal that can occur in different chemical forms; the form matters for health assessment.",
-    health: "Different chromium forms have different toxicity. A total chromium result may not provide enough information to assess the specific risk.",
-    action: "If chromium is elevated, request confirmatory testing that identifies the relevant chromium form and use a verified alternative source for drinking and cooking until assessed.",
+    meaning:
+      "Chromium is a metal that can occur in different chemical forms; the form matters for risk assessment.",
+    health:
+      "Different chromium forms have different toxicity, and total chromium alone may not be enough to assess risk.",
+    action:
+      "Request confirmatory testing that identifies the relevant chromium form and investigate the source."
   },
   {
     label: "Mercury",
     key: "mercury",
     unit: "mg/L",
-    meaning: "Mercury is a toxic metal that can enter water from natural or human-related sources.",
-    health: "Mercury can affect the nervous system and kidneys. The type of mercury and exposure route influence the health risk.",
-    action: "If mercury is detected, use a verified alternative source for drinking and cooking and arrange confirmatory testing by a qualified laboratory.",
-  },
+    meaning:
+      "Mercury is a toxic metal that can enter water from natural or human-related sources.",
+    health:
+      "Mercury can affect aquatic ecosystems and may accumulate through food chains.",
+    action:
+      "Report detected mercury for confirmatory testing and environmental investigation."
+  }
 ];
 
 const initialVisibleCount = 5;
 
-const waterStandards = {
-  ph: { min: 6.5, max: 8.5, type: "range" },
-  tds: { acceptable: 500, permissible: 2000 },
-  nitrateNitrogen: { acceptable: 10.16, permissible: 10.16 },
-  chloride: { acceptable: 250, permissible: 1000 },
-  totalHardness: { acceptable: 200, permissible: 600 },
-  iron: { acceptable: 0.3, permissible: 0.3 },
-  zinc: { acceptable: 5, permissible: 15 },
-  lead: { acceptable: 0.01, permissible: 0.01 },
-  cadmium: { acceptable: 0.003, permissible: 0.003 },
-  chromium: { acceptable: 0.05, permissible: 0.05 },
-  mercury: { acceptable: 0.001, permissible: 0.001 },
-};
+// Convert sample date into a comparable timestamp.
 
 const parseSampleDate = (dateString) => {
-  if (!dateString || typeof dateString !== "string") return 0;
+  if (!dateString || typeof dateString !== "string") {
+    return 0;
+  }
 
   const parts = dateString.trim().split(" ")[0].split("-");
 
-  if (parts.length !== 3) return 0;
+  if (parts.length !== 3) {
+    return 0;
+  }
 
   const [day, month, year] = parts.map(Number);
 
-  if (!day || !month || !year) return 0;
+  if (!day || !month || !year) {
+    return 0;
+  }
 
   const parsed = new Date(year, month - 1, day);
 
-  return Number.isNaN(parsed.getTime()) ? 0 : parsed.getTime();
+  return Number.isNaN(parsed.getTime())
+    ? 0
+    : parsed.getTime();
 };
+
+// Get the latest sample for a selected station.
 
 const getLatestRecord = (records, stationName) =>
   records
@@ -162,183 +197,42 @@ const getLatestRecord = (records, stationName) =>
         : latest;
     }, null);
 
+// Validate numeric values.
+
 const validNumber = (value) =>
   value !== null &&
   value !== undefined &&
   value !== "" &&
   Number.isFinite(Number(value));
 
+// Format parameter readings.
+
 const formatReading = (value, unit = "") =>
   validNumber(value)
     ? `${Number(value).toLocaleString(undefined, {
-        maximumFractionDigits: 3,
-      })}${unit ? ` ${unit}` : ""}`
+      maximumFractionDigits: 3
+    })}${unit ? ` ${unit}` : ""}`
     : "N/A";
+
+// Generate CSS class names from status labels.
 
 const levelClass = (label = "") =>
   label.toLowerCase().replaceAll(" ", "-").replaceAll("/", "-");
 
-const classifyParameter = (field, value) => {
-  if (!validNumber(value)) return null;
+// Display the backend score description.
 
-  const standard = waterStandards[field.key];
 
-  if (!standard) return null;
-
-  const number = Number(value);
-
-  if (standard.type === "range") {
-    if (number >= standard.min && number <= standard.max) {
-      return {
-        label: "WITHIN RANGE",
-        rank: 0,
-        reference: "BIS IS 10500",
-      };
-    }
-
-    return {
-      label: "OUT OF RANGE",
-      rank: 2,
-      reference: "BIS IS 10500",
-    };
+const getScoreDescription = (record) => {
+  if (
+    record?.score === null ||
+    record?.score === undefined
+  ) {
+    return "No valid water-quality readings are available to calculate the EcoSentinel Score.";
   }
 
-  if (number <= standard.acceptable) {
-    return {
-      label: "ACCEPTABLE",
-      rank: 0,
-      reference: "BIS IS 10500",
-    };
-  }
-
-  if (number <= standard.permissible) {
-    return {
-      label: "ABOVE ACCEPTABLE",
-      rank: 1,
-      reference: "BIS IS 10500",
-    };
-  }
-
-  return {
-    label:
-      standard.acceptable === standard.permissible
-        ? "EXCEEDS LIMIT"
-        : "ABOVE PERMISSIBLE",
-    rank: 2,
-    reference: "BIS IS 10500",
-  };
+  return `EcoSentinel Score: ${record.score}/100. Calculated using ${record.parameterCount} available water-quality parameters. Missing parameters are excluded from the calculation.`;
 };
 
-const getOverallAssessment = (parameterStatuses) => {
-  const assessed = parameterStatuses.filter((item) => item.status);
-
-  if (!assessed.length) {
-    return {
-      label: "INSUFFICIENT DATA",
-      description:
-        "There are not enough comparable readings to assess the listed water-quality reference values.",
-    };
-  }
-
-  const concerns = assessed.filter((item) => item.status.rank === 2);
-  const aboveAcceptable = assessed.filter(
-    (item) => item.status.rank === 1,
-  );
-
-  if (concerns.length) {
-    return {
-      label: "POTENTIAL CONCERN",
-      description:
-        `${concerns.length} measured parameter(s) exceed the selected reference limit. ` +
-        "Confirm the results with a qualified laboratory and investigate the source.",
-    };
-  }
-
-  if (aboveAcceptable.length) {
-    return {
-      label: "ABOVE ACCEPTABLE",
-      description:
-        `${aboveAcceptable.length} parameter(s) are above the acceptable value. ` +
-        "Review the results and compare them with the applicable permissible limits.",
-    };
-  }
-
-  return {
-    label: "NO LISTED EXCEEDANCE",
-    description:
-      "No exceedance was found among the parameters that could be compared. This does not certify the water as safe to drink.",
-  };
-};
-
-const recommendationsFor = (assessment, mainDrivers) => {
-  if (assessment.label === "POTENTIAL CONCERN") {
-    return {
-      summary:
-        "One or more measured values exceed the selected reference limits. Take precautions while the results are confirmed.",
-      do: [
-        "Use a verified safe alternative source for drinking and cooking until the concern is assessed.",
-        "Arrange confirmatory testing through a qualified water-testing laboratory.",
-        "Investigate the source of the contamination with the relevant local authority.",
-        ...mainDrivers.slice(0, 2).map(
-          (item) => `${item.label}: ${item.action}`,
-        ),
-      ],
-      avoid: [
-        "Do not assume boiling removes dissolved chemicals or heavy metals.",
-        "Do not use an unverified source for infant formula.",
-        "Do not treat this assessment as a drinking-water safety certificate.",
-      ],
-    };
-  }
-
-  if (assessment.label === "ABOVE ACCEPTABLE") {
-    return {
-      summary:
-        "Some readings are above their acceptable values. Further testing and source assessment are recommended.",
-      do: [
-        "Review the parameters marked Above Acceptable.",
-        "Check the applicable permissible limits and intended water use.",
-        "Arrange a complete laboratory test before using the source as drinking water.",
-        "Monitor whether the measurements increase or decrease in future samples.",
-      ],
-      avoid: [
-        "Do not assume that an acceptable-range comparison proves water is safe.",
-        "Do not rely on taste, smell or appearance to identify contamination.",
-      ],
-    };
-  }
-
-  if (assessment.label === "NO LISTED EXCEEDANCE") {
-    return {
-      summary:
-        "The measured parameters did not exceed their selected reference values. Other tests are still required to assess overall water quality.",
-      do: [
-        "Continue monitoring the water source.",
-        "Arrange microbiological testing, including E. coli.",
-        "Check for other relevant contaminants not included in this dataset.",
-        "Use a complete laboratory report when making drinking-water decisions.",
-      ],
-      avoid: [
-        "Do not interpret this result as a guarantee of drinking-water safety.",
-        "Do not assume missing parameters are zero or acceptable.",
-      ],
-    };
-  }
-
-  return {
-    summary:
-      "There is not enough comparable information to assess the water-quality condition.",
-    do: [
-      "Check again when more complete measurements are available.",
-      "Arrange a complete laboratory water-quality test.",
-      "Use a verified safe source for drinking and cooking while safety is uncertain.",
-    ],
-    avoid: [
-      "Do not treat unavailable readings as zero.",
-      "Do not use this incomplete assessment to certify water as potable.",
-    ],
-  };
-};
 
 function Water() {
   const [search, setSearch] = useState("");
@@ -351,6 +245,8 @@ function Water() {
   const [selectedParameter, setSelectedParameter] = useState(null);
 
   const normalizedSearch = search.trim().toLowerCase();
+
+  // Fetch matching water stations from the backend.
 
   useEffect(() => {
     if (!normalizedSearch) {
@@ -375,10 +271,14 @@ function Water() {
       } catch {
         if (!ignore) {
           setLocations([]);
-          setError("Unable to fetch water quality data. Please try again.");
+          setError(
+            "Unable to fetch water quality data. Please try again."
+          );
         }
       } finally {
-        if (!ignore) setLoading(false);
+        if (!ignore) {
+          setLoading(false);
+        }
       }
     }, 300);
 
@@ -388,22 +288,35 @@ function Water() {
     };
   }, [normalizedSearch]);
 
+  // Remove duplicate station names.
+
   const uniqueLocations = useMemo(
-    () => [...new Map(locations.map((item) => [item.station, item])).values()],
-    [locations],
+    () =>
+      [
+        ...new Map(
+          locations.map((item) => [item.station, item])
+        ).values()
+      ],
+    [locations]
   );
+
+  // Filter station suggestions.
 
   const filteredLocations = useMemo(
     () =>
       uniqueLocations
         .filter((item) =>
           [item.station, item.district].some((value) =>
-            (value || "").toLowerCase().includes(normalizedSearch),
-          ),
+            (value || "")
+              .toLowerCase()
+              .includes(normalizedSearch)
+          )
         )
         .slice(0, 8),
-    [uniqueLocations, normalizedSearch],
+    [uniqueLocations, normalizedSearch]
   );
+
+  // Select a station and its latest available record.
 
   const selectLocation = (stationName) => {
     const record = getLatestRecord(locations, stationName);
@@ -418,71 +331,135 @@ function Water() {
     setError("");
   };
 
+  // Handle search form submission.
+
   const handleSearch = (event) => {
     event.preventDefault();
 
     if (loading || !normalizedSearch) return;
 
     const found = uniqueLocations.find(
-      (item) => item.station?.toLowerCase() === normalizedSearch,
+      (item) =>
+        item.station?.toLowerCase() === normalizedSearch
     );
 
     if (!found) {
-      setError("Please select a valid water station from the suggestions.");
+      setError(
+        "Please select a valid water station from the suggestions."
+      );
       return;
     }
 
     selectLocation(found.station);
   };
 
+  // Assess only pH and dissolved oxygen for the screening display.
+  // The actual EcoSentinel score comes from the backend.
+
+
   const parameterStatuses = useMemo(
     () =>
       waterFields.map((field) => {
         const value = location?.[field.key];
 
+        const scoreDetail =
+          location?.scoreDetails?.[field.key];
+
+        let status = null;
+
+        if (field.key === "ph" && validNumber(value)) {
+          status =
+            Number(value) >= 6.5 &&
+              Number(value) <= 8.5
+              ? {
+                label: "WITHIN SCREENING RANGE",
+                rank: 0
+              }
+              : {
+                label: "OUTSIDE SCREENING RANGE",
+                rank: 1
+              };
+        } else if (
+          field.key === "dissolvedOxygen" &&
+          validNumber(value)
+        ) {
+          status =
+            Number(value) >= 6
+              ? {
+                label: "MEETS HIGHEST SCREENING ANCHOR",
+                rank: 0
+              }
+              : Number(value) >= 4
+                ? {
+                  label: "BELOW HIGHEST SCREENING ANCHOR",
+                  rank: 1
+                }
+                : {
+                  label: "LOW DISSOLVED OXYGEN",
+                  rank: 2
+                };
+        }
+
         return {
           ...field,
           value,
-          status: classifyParameter(field, value),
+          status,
+          scoreDetail
         };
       }),
-    [location],
+    [location]
   );
 
-  const assessment = useMemo(
-    () => getOverallAssessment(parameterStatuses),
-    [parameterStatuses],
-  );
+
+  // Recommendations are supplied by the backend.
+
+
+  const recommendations = location?.recommendations || {
+    label: "INSUFFICIENT DATA",
+    summary:
+      "No recommendations are available for this water-quality record.",
+    do: [
+      "Collect valid water-quality measurements.",
+      "Arrange broader surface-water testing."
+    ],
+    avoid: [
+      "Do not treat missing readings as zero.",
+      "Do not assume the water is safe."
+    ]
+  };
+
+  // Find parameters that need attention.
 
   const mainDrivers = parameterStatuses.filter(
-    (item) => item.status && item.status.rank > 0,
+    (item) => item.status?.rank > 0
   );
 
-  const recommendations = useMemo(
-    () => recommendationsFor(assessment, mainDrivers),
-    [assessment, mainDrivers],
-  );
-
-  const availableCount = parameterStatuses.filter((item) =>
-    validNumber(item.value),
+  const availableCount = parameterStatuses.filter(
+    (item) => validNumber(item.value)
   ).length;
 
   const visibleParameters = showAll
     ? parameterStatuses
     : parameterStatuses.slice(0, initialVisibleCount);
 
+  // Render each parameter card.
+
   const renderParameterCard = (item) => (
     <button
       type="button"
-      className={`water-quality-card ${
-        item.status ? levelClass(item.status.label) : "unrated"
-      }`}
+      className={`water-quality-card ${item.status
+          ? levelClass(item.status.label)
+          : "unrated"
+        }`}
       key={item.key}
       onClick={() => setSelectedParameter(item)}
       aria-label={`View information about ${item.label}`}
     >
       <span className="water-card-topline">
-        <span className="water-card-name">{item.label}</span>
+        <span className="water-card-name">
+          {item.label}
+        </span>
+
         <span className="water-info-mark" aria-hidden="true">
           i
         </span>
@@ -496,48 +473,73 @@ function Water() {
         {item.status
           ? item.status.label
           : validNumber(item.value)
-            ? "Reading available · No health category"
+            ? "Recorded value · Informational"
             : "Data unavailable"}
       </span>
 
-      <span className="water-card-hint">Tap for health information</span>
+      <span className="water-card-hint">
+        Tap for parameter information
+      </span>
     </button>
   );
+
+  // Close the information modal using Escape.
 
   useEffect(() => {
     if (!selectedParameter) return undefined;
 
     const closeOnEscape = (event) => {
-      if (event.key === "Escape") setSelectedParameter(null);
+      if (event.key === "Escape") {
+        setSelectedParameter(null);
+      }
     };
 
     window.addEventListener("keydown", closeOnEscape);
 
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    return () =>
+      window.removeEventListener(
+        "keydown",
+        closeOnEscape
+      );
   }, [selectedParameter]);
+
+  // Backend score and status.
+
+  const scoreAvailable = validNumber(location?.score);
+
+  const assessmentLabel =
+    location?.status || "INSUFFICIENT DATA";
 
   return (
     <main className="water-section">
+
+      {/* Header */}
+
       <header className="water-location-header">
         <div>
           <span className="water-header-label">
-            ECOSENTINEL · PERSONAL HEALTH
+            ECOSENTINEL · ENVIRONMENTAL MONITORING
           </span>
 
           <h1>Water Quality</h1>
 
           <p>
-            Understand water measurements and take practical steps to protect
-            water quality.
+            Understand surface-water measurements and take
+            practical steps to protect water quality.
           </p>
         </div>
       </header>
+
+      {/* Search */}
 
       <section
         className="water-search-container"
         aria-label="Find water quality results"
       >
-        <form className="water-search-form" onSubmit={handleSearch}>
+        <form
+          className="water-search-form"
+          onSubmit={handleSearch}
+        >
           <div className="water-search-wrapper">
             <input
               type="text"
@@ -545,35 +547,51 @@ function Water() {
               placeholder="Search water station or district..."
               autoComplete="off"
               aria-label="Search water station or district"
-              aria-expanded={showSuggestions && Boolean(normalizedSearch)}
+              aria-expanded={
+                showSuggestions &&
+                Boolean(normalizedSearch)
+              }
               onChange={(event) => {
                 setSearch(event.target.value);
                 setShowSuggestions(true);
               }}
               onFocus={() => setShowSuggestions(true)}
               onBlur={() =>
-                setTimeout(() => setShowSuggestions(false), 150)
+                setTimeout(
+                  () => setShowSuggestions(false),
+                  150
+                )
               }
             />
 
             {showSuggestions && normalizedSearch && (
               <div className="water-suggestions">
                 {loading ? (
-                  <p className="water-no-results">Searching...</p>
+                  <p className="water-no-results">
+                    Searching...
+                  </p>
                 ) : error ? (
-                  <p className="water-no-results">{error}</p>
+                  <p className="water-no-results">
+                    {error}
+                  </p>
                 ) : filteredLocations.length ? (
                   filteredLocations.map((item) => (
                     <button
                       type="button"
                       className="water-suggestion-item"
                       key={item.station}
-                      onMouseDown={(event) => event.preventDefault()}
-                      onClick={() => selectLocation(item.station)}
+                      onMouseDown={(event) =>
+                        event.preventDefault()
+                      }
+                      onClick={() =>
+                        selectLocation(item.station)
+                      }
                     >
                       <span>{item.station}</span>
+
                       <small>
-                        {item.district || "District not provided"}
+                        {item.district ||
+                          "District not provided"}
                       </small>
                     </button>
                   ))
@@ -591,10 +609,14 @@ function Water() {
             className="water-search-btn"
             disabled={loading || !normalizedSearch}
           >
-            {loading ? "Searching..." : "Search Location"}
+            {loading
+              ? "Searching..."
+              : "Search Location"}
           </button>
         </form>
       </section>
+
+      {/* Selected Location */}
 
       <section className="water-location">
         <div className="water-location-info">
@@ -602,77 +624,131 @@ function Water() {
             MONITORING LOCATION
           </span>
 
-          <h2>{location?.station || "Select a location"}</h2>
+          <h2>
+            {location?.station || "Select a location"}
+          </h2>
 
-          {location?.district && <p>{location.district}</p>}
+          {location?.district && (
+            <p>{location.district}</p>
+          )}
         </div>
 
         {location && (
           <div className="water-location-details">
             <span>Sample date</span>
-            <strong>{location.sampleDate || "Not provided"}</strong>
+
+            <strong>
+              {location.sampleDate || "Not provided"}
+            </strong>
           </div>
         )}
       </section>
 
+      {/* Loading and Error Messages */}
+
       {error && (
-        <div className="water-message error" role="alert">
+        <div
+          className="water-message error"
+          role="alert"
+        >
           {error}
         </div>
       )}
 
       {loading && (
-        <div className="water-message loading" role="status">
+        <div
+          className="water-message loading"
+          role="status"
+        >
           Loading water-quality readings...
         </div>
       )}
 
+      {/* Empty State */}
+
       {!location && !loading && (
         <div className="water-empty-state">
-          <div className="water-empty-icon" aria-hidden="true">
+          <div
+            className="water-empty-icon"
+            aria-hidden="true"
+          >
             💧
           </div>
 
           <h3>Select a water monitoring location</h3>
 
           <p>
-            Search by station or district to see the available measurements
-            and water-quality guidance.
+            Search by station or district to see the
+            available measurements and water-quality
+            guidance.
           </p>
         </div>
       )}
 
+      {/* Selected Location Data */}
+
       {location && !loading && (
         <>
+          {/* EcoSentinel Score */}
+
           <section
-            className={`water-assessment ${levelClass(assessment.label)}`}
+            className={`water-assessment ${levelClass(
+              assessmentLabel
+            )}`}
           >
             <div className="water-assessment-main">
               <span className="water-panel-label">
-                OVERALL WATER QUALITY
+                ECOSENTINEL WATER SCORE
               </span>
 
               <div className="water-assessment-heading">
-                <h2>{assessment.label}</h2>
+                <h2>{assessmentLabel}</h2>
               </div>
 
-              <p>{assessment.description}</p>
+              <div className="water-score-row">
+                <strong>
+                  {scoreAvailable
+                    ? `${location.score}/100`
+                    : "Not calculated"}
+                </strong>
+
+                <span>
+                  {scoreAvailable
+                    ? `Confidence: ${location.confidence || "LIMITED"
+                    }`
+                    : "Insufficient indicator data"}
+                </span>
+              </div>
+
+              <p>
+                {getScoreDescription(location)}
+              </p>
+
 
               <small>
-                Comparison based on selected BIS IS 10500 drinking-water
-                reference values. This is not a drinking-water safety
-                certification.
+                The EcoSentinel Score uses all valid available water-quality
+                parameters with equal weighting. Missing readings are
+                excluded rather than treated as zero. This is a
+                project-specific surface-water screening estimate, not
+                an official CPCB Water Quality Index or water-use
+                classification.
               </small>
+
             </div>
 
-            <div className="water-assessment-icon" aria-hidden="true">
-              {assessment.label === "NO LISTED EXCEEDANCE"
+            <div
+              className="water-assessment-icon"
+              aria-hidden="true"
+            >
+              {assessmentLabel === "GOOD"
                 ? "✓"
-                : assessment.label === "INSUFFICIENT DATA"
+                : assessmentLabel === "INSUFFICIENT DATA"
                   ? "?"
                   : "!"}
             </div>
           </section>
+
+          {/* Water Parameters */}
 
           <section className="water-monitoring-panel">
             <div className="water-panel-heading">
@@ -684,13 +760,14 @@ function Water() {
                 <h2>Important Parameters</h2>
 
                 <p>
-                  {availableCount} of {waterFields.length} parameters have
-                  readings.
+                  {availableCount} of {waterFields.length}{" "}
+                  parameters have readings.
                 </p>
               </div>
 
               <span className="water-count-label">
-                Showing {visibleParameters.length} of {waterFields.length}
+                Showing {visibleParameters.length} of{" "}
+                {waterFields.length}
               </span>
             </div>
 
@@ -701,16 +778,22 @@ function Water() {
             <button
               type="button"
               className="water-expand-btn"
-              onClick={() => setShowAll((current) => !current)}
+              onClick={() =>
+                setShowAll((current) => !current)
+              }
               aria-expanded={showAll}
             >
               {showAll
                 ? "Show fewer parameters"
                 : "View all parameters"}
 
-              <span aria-hidden="true">{showAll ? "−" : "+"}</span>
+              <span aria-hidden="true">
+                {showAll ? "−" : "+"}
+              </span>
             </button>
           </section>
+
+          {/* Main Water Quality Concerns */}
 
           <section className="water-concerns-section">
             <div className="water-section-heading">
@@ -722,8 +805,8 @@ function Water() {
                 <h2>Main Water Quality Concerns</h2>
 
                 <p>
-                  Parameters that are above their selected drinking-water
-                  reference values.
+                  Screening indicators that are outside or
+                  below the selected reference anchors.
                 </p>
               </div>
             </div>
@@ -731,9 +814,13 @@ function Water() {
             {mainDrivers.length ? (
               <div className="water-driver-list">
                 {mainDrivers.map((item) => (
-                  <div className="water-driver-item" key={item.key}>
+                  <div
+                    className="water-driver-item"
+                    key={item.key}
+                  >
                     <div>
                       <strong>{item.label}</strong>
+
                       <span>{item.action}</span>
                     </div>
 
@@ -743,18 +830,20 @@ function Water() {
               </div>
             ) : (
               <p className="water-no-drivers">
-                {assessment.label === "INSUFFICIENT DATA"
-                  ? "There are not enough comparable readings to identify water-quality concerns."
-                  : "No measured parameter is above its selected reference value. Missing parameters and other possible contaminants still need testing."}
+                {assessmentLabel === "INSUFFICIENT DATA"
+                  ? "Both pH and dissolved oxygen are required to calculate the EcoSentinel score."
+                  : "No pH or dissolved-oxygen screening concern was identified. Other parameters still require separate assessment."}
               </p>
             )}
           </section>
+
+          {/* Do's and Don'ts */}
 
           <section className="water-health-section">
             <div className="water-section-heading">
               <div>
                 <span className="water-panel-label">
-                  HEALTH PROTECTION
+                  ENVIRONMENTAL ACTIONS
                 </span>
 
                 <h2>What Can You Do?</h2>
@@ -771,9 +860,13 @@ function Water() {
                 </h3>
 
                 <ul>
-                  {recommendations.do.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
+                  {(recommendations.do || []).map(
+                    (item, index) => (
+                      <li key={`${index}-${item}`}>
+                        {item}
+                      </li>
+                    )
+                  )}
                 </ul>
               </article>
 
@@ -784,35 +877,47 @@ function Water() {
                 </h3>
 
                 <ul>
-                  {recommendations.avoid.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
+                  {(recommendations.avoid || []).map(
+                    (item, index) => (
+                      <li key={`${index}-${item}`}>
+                        {item}
+                      </li>
+                    )
+                  )}
                 </ul>
               </article>
             </div>
 
             <aside className="water-sensitive-note">
-              <strong>Extra care for infants and vulnerable people</strong>
+              <strong>Important water-use caution</strong>
 
               <p>
-                Use water confirmed safe for infant formula and for people
-                with higher health vulnerability. If contamination is
-                suspected, seek local public-health or clinical advice.
+                This dataset is for surface-water monitoring.
+                Do not use this score to decide whether water
+                is safe for drinking, cooking, bathing, or
+                recreation. Use appropriate laboratory
+                testing and official guidance for the
+                intended use.
               </p>
             </aside>
           </section>
 
+          {/* Disclaimer */}
+
+
           <p className="water-disclaimer">
-            Health guidance is general information, not a laboratory
-            certification or medical diagnosis. Drinking-water reference
-            values are used only for indicative comparison. This dataset
-            does not include every chemical or microbiological test required
-            to establish drinking-water safety. Dissolved oxygen and
-            individual hardness measurements are informational indicators.
-            Missing measurements are not treated as zero.
+            The EcoSentinel Score is a project-specific surface-water
+            screening estimate calculated using all valid available
+            water-quality parameters with equal weighting. Missing
+            readings are excluded from the calculation. The score is
+            not an official CPCB index or water-use classification and
+            cannot establish drinking-water or bathing safety.
           </p>
+
         </>
       )}
+
+      {/* Parameter Information Modal */}
 
       {selectedParameter && location && (
         <div
@@ -853,7 +958,7 @@ function Water() {
               <strong>
                 {formatReading(
                   selectedParameter.value,
-                  selectedParameter.unit,
+                  selectedParameter.unit
                 )}
               </strong>
 
@@ -867,17 +972,19 @@ function Water() {
             <h3>What does it measure?</h3>
             <p>{selectedParameter.meaning}</p>
 
-            <h3>Why does it matter for health?</h3>
+            <h3>Why does it matter?</h3>
             <p>{selectedParameter.health}</p>
 
             <h3>What can you do?</h3>
             <p>{selectedParameter.action}</p>
 
+
             <small>
-              {selectedParameter.status
-                ? `Reference comparison: ${selectedParameter.status.reference}.`
-                : "No drinking-water category is assigned to this parameter in the current assessment."}
+              {selectedParameter.scoreDetail
+                ? `This parameter contributed ${selectedParameter.scoreDetail.score}/100 to the EcoSentinel Score.`
+                : "This parameter did not contribute to the score because its reading was unavailable or invalid."}
             </small>
+
           </section>
         </div>
       )}

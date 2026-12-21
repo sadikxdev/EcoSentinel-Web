@@ -1,0 +1,64 @@
+{
+  "ranges": [
+    {
+      "min": 81,
+      "max": 100,
+      "label": "GOOD",
+      "summary": "The available pH and dissolved oxygen indicators are within the selected CPCB surface-water screening thresholds. This does not certify the water body for any specific use.",
+      "do": [
+        "Continue routine monitoring at the same station and compare results across sampling dates.",
+        "Arrange periodic testing for BOD, total coliform and other parameters required for the water body's intended use.",
+        "Protect the water body by preventing waste dumping and untreated wastewater discharge.",
+        "Report sudden changes in colour, odour, aquatic life or water conditions to the relevant local authority."
+      ]
+    },
+    {
+      "min": 61,
+      "max": 80,
+      "label": "MODERATE",
+      "summary": "The screening indicates some deviation or a limited margin from the selected surface-water indicator thresholds. Continue monitoring and investigate changes.",
+      "do": [
+        "Repeat sampling to confirm the readings and check whether the condition is changing.",
+        "Monitor nearby drains, sewage outlets and possible runoff sources.",
+        "Arrange a broader laboratory test, including BOD and microbiological parameters.",
+        "Compare results with previous samples from the same station."
+      ]
+    },
+    {
+      "min": 41,
+      "max": 60,
+      "label": "POOR",
+      "summary": "One or more available indicators suggest a water-quality concern. Confirm the result and investigate potential pollution sources.",
+      "do": [
+        "Arrange confirmatory testing through a qualified water-testing laboratory.",
+        "Notify the relevant local water or pollution-control authority about persistent abnormal readings.",
+        "Investigate possible sewage, agricultural runoff or industrial discharge sources.",
+        "Avoid disturbing or entering visibly polluted water while the condition is assessed."
+      ]
+    },
+    {
+      "min": 21,
+      "max": 40,
+      "label": "VERY POOR",
+      "summary": "The available indicators show a substantial deviation from the selected screening thresholds. Prompt investigation and repeat sampling are recommended.",
+      "do": [
+        "Arrange prompt confirmatory sampling by a qualified laboratory.",
+        "Inform the relevant pollution-control authority and provide the station and sample-date details.",
+        "Investigate nearby wastewater and industrial discharge pathways with the responsible authority.",
+        "Warn people to avoid direct contact with visibly polluted water until it is assessed."
+      ]
+    },
+    {
+      "min": 1,
+      "max": 20,
+      "label": "CRITICAL",
+      "summary": "The available indicator results show a severe deviation from the selected screening thresholds. Treat this as a high-priority alert requiring prompt verification and authority review.",
+      "do": [
+        "Immediately report the result to the relevant pollution-control or water-resource authority.",
+        "Request urgent confirmatory sampling and a broader chemical and microbiological assessment.",
+        "Keep people and animals away from visibly polluted or suspected contaminated water where practicable.",
+        "Document the station, sampling date, readings and any visible pollution for the investigating authority."
+      ]
+    }
+  ]
+}
