@@ -1313,3 +1313,82 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* EcoSentinel score colors
+   The React levelClass() function converts score labels into these classes:
+   GOOD -> good, MODERATE -> moderate, POOR -> poor,
+   VERY POOR -> very-poor, SEVERE -> severe.
+*/
+
+/* GOOD: 81–100 */
+.air-overall.good {
+  border-color: #86efac;
+  background: linear-gradient(120deg, #f0fdf4, #dcfce7);
+}
+
+.air-overall.good .air-overall-heading h2,
+.air-overall.good .air-overall-symbol,
+.air-overall.good .air-index-pill {
+  color: #166534;
+}
+
+/* MODERATE: 61–80 */
+.air-overall.moderate {
+  border-color: #fde68a;
+  background: linear-gradient(120deg, #fffbeb, #fef3c7);
+}
+
+.air-overall.moderate .air-overall-heading h2,
+.air-overall.moderate .air-overall-symbol,
+.air-overall.moderate .air-index-pill {
+  color: #92400e;
+}
+
+/* POOR: 41–60 */
+.air-overall.poor {
+  border-color: #fdba74;
+  background: linear-gradient(120deg, #fff7ed, #ffedd5);
+}
+
+.air-overall.poor .air-overall-heading h2,
+.air-overall.poor .air-overall-symbol,
+.air-overall.poor .air-index-pill {
+  color: #c2410c;
+}
+
+/* VERY POOR: 21–40 */
+.air-overall.very-poor {
+  border-color: #fca5a5;
+  background: linear-gradient(120deg, #fef2f2, #fee2e2);
+}
+
+.air-overall.very-poor .air-overall-heading h2,
+.air-overall.very-poor .air-overall-symbol,
+.air-overall.very-poor .air-index-pill {
+  color: #991b1b;
+}
+
+/* SEVERE: 1–20 */
+.air-overall.severe {
+  border-color: #c084fc;
+  background: linear-gradient(120deg, #faf5ff, #e9d5ff);
+}
+
+.air-overall.severe .air-overall-heading h2,
+.air-overall.severe .air-overall-symbol,
+.air-overall.severe .air-index-pill {
+  color: #6b21a8;
+}
+
+/* Missing or insufficient pollutant data */
+.air-overall.insufficient-data {
+  border-color: #cbd5e1;
+  background: linear-gradient(120deg, #f8fafc, #e2e8f0);
+}
+
+.air-overall.insufficient-data .air-overall-heading h2,
+.air-overall.insufficient-data .air-overall-symbol,
+.air-overall.insufficient-data .air-index-pill {
+  color: #475569;
+}

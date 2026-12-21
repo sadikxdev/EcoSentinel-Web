@@ -1,0 +1,157 @@
+
+[
+  {
+    "id": 1,
+    "min": 81,
+    "max": 100,
+    "recommendation": "Avoid unnecessary exposure to smoke and dust."
+  },
+  {
+    "id": 2,
+    "min": 81,
+    "max": 100,
+    "recommendation": "Do not burn waste or leaves in open areas."
+  },
+  {
+    "id": 3,
+    "min": 81,
+    "max": 100,
+    "recommendation": "Avoid activities that generate excessive dust."
+  },
+  {
+    "id": 4,
+    "min": 81,
+    "max": 100,
+    "recommendation": "Do not ignore sudden changes in air quality."
+  },
+  {
+    "id": 5,
+    "min": 81,
+    "max": 100,
+    "recommendation": "Avoid unnecessary vehicle idling."
+  },
+
+  {
+    "id": 6,
+    "min": 61,
+    "max": 80,
+    "recommendation": "Avoid prolonged exposure to vehicle exhaust."
+  },
+  {
+    "id": 7,
+    "min": 61,
+    "max": 80,
+    "recommendation": "Avoid strenuous outdoor exercise if you are sensitive to pollution."
+  },
+  {
+    "id": 8,
+    "min": 61,
+    "max": 80,
+    "recommendation": "Avoid spending excessive time near construction sites."
+  },
+  {
+    "id": 9,
+    "min": 61,
+    "max": 80,
+    "recommendation": "Avoid burning garbage or other materials."
+  },
+  {
+    "id": 10,
+    "min": 61,
+    "max": 80,
+    "recommendation": "Do not ignore respiratory discomfort during outdoor activities."
+  },
+
+  {
+    "id": 11,
+    "min": 41,
+    "max": 60,
+    "recommendation": "Avoid strenuous outdoor physical activities."
+  },
+  {
+    "id": 12,
+    "min": 41,
+    "max": 60,
+    "recommendation": "Avoid areas with heavy traffic, smoke and construction dust."
+  },
+  {
+    "id": 13,
+    "min": 41,
+    "max": 60,
+    "recommendation": "Avoid prolonged outdoor exposure during periods of high pollution."
+  },
+  {
+    "id": 14,
+    "min": 41,
+    "max": 60,
+    "recommendation": "Do not burn wood, coal or waste unnecessarily."
+  },
+  {
+    "id": 15,
+    "min": 41,
+    "max": 60,
+    "recommendation": "Do not ignore worsening asthma or other respiratory symptoms."
+  },
+
+  {
+    "id": 16,
+    "min": 21,
+    "max": 40,
+    "recommendation": "Avoid outdoor exercise and physically demanding activities."
+  },
+  {
+    "id": 17,
+    "min": 21,
+    "max": 40,
+    "recommendation": "Avoid spending unnecessary time near industrial emission sources."
+  },
+  {
+    "id": 18,
+    "min": 21,
+    "max": 40,
+    "recommendation": "Avoid opening windows when outdoor air is polluted and indoor air is cleaner."
+  },
+  {
+    "id": 19,
+    "min": 21,
+    "max": 40,
+    "recommendation": "Do not rely on cloth or ordinary surgical masks for fine-particle protection."
+  },
+  {
+    "id": 20,
+    "min": 21,
+    "max": 40,
+    "recommendation": "Avoid prolonged outdoor exposure, especially for sensitive groups."
+  },
+
+  {
+    "id": 21,
+    "min": 1,
+    "max": 20,
+    "recommendation": "Avoid outdoor activities and physical exertion."
+  },
+  {
+    "id": 22,
+    "min": 1,
+    "max": 20,
+    "recommendation": "Avoid smoke, dust and heavily polluted locations."
+  },
+  {
+    "id": 23,
+    "min": 1,
+    "max": 20,
+    "recommendation": "Avoid unnecessary travel through highly polluted areas."
+  },
+  {
+    "id": 24,
+    "min": 1,
+    "max": 20,
+    "recommendation": "Do not open windows when outdoor air is polluted and indoor air is cleaner."
+  },
+  {
+    "id": 25,
+    "min": 1,
+    "max": 20,
+    "recommendation": "Do not ignore severe breathing difficulty, chest pain or worsening symptoms."
+  }
+]

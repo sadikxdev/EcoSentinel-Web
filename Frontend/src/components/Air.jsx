@@ -32,7 +32,7 @@ const airFields = [
     label: "Ozone",
     key: "ozone",
     unit: "µg/m³",
-    aqiKey: "us_aqi_o3",
+    aqiKey: "us_aqi_ozone",
     description:
       "Ground-level ozone is a pollutant formed when sunlight reacts with other pollutants.",
     concern:
@@ -44,7 +44,7 @@ const airFields = [
     label: "Nitrogen Dioxide",
     key: "nitrogen_dioxide",
     unit: "µg/m³",
-    aqiKey: "us_aqi_no2",
+    aqiKey: "us_aqi_nitrogen_dioxide",
     description:
       "A gas commonly produced by traffic, fuel burning and other combustion sources.",
     concern:
@@ -56,7 +56,7 @@ const airFields = [
     label: "Sulphur Dioxide",
     key: "sulphur_dioxide",
     unit: "µg/m³",
-    aqiKey: "us_aqi_so2",
+    aqiKey: "us_aqi_sulphur_dioxide",
     description:
       "A gas released mainly when fuels containing sulphur are burned.",
     concern:
@@ -68,7 +68,7 @@ const airFields = [
     label: "Carbon Monoxide",
     key: "carbon_monoxide",
     unit: "µg/m³",
-    aqiKey: "us_aqi_co",
+    aqiKey: "us_aqi_carbon_monoxide",
     description:
       "A colourless, odourless gas produced by incomplete combustion.",
     concern:
@@ -126,13 +126,6 @@ const airFields = [
     concern: "Higher index values indicate greater potential health concerns.",
     action: "Follow the overall air-quality recommendations shown below.",
   },
-];
-
-const weatherFields = [
-  ["Temperature", "temperature_2m", "°C"],
-  ["Humidity", "relative_humidity_2m", "%"],
-  ["Precipitation", "precipitation", "mm"],
-  ["Wind Speed", "wind_speed_10m", "km/h"],
 ];
 
 const usAqiBands = [
@@ -384,155 +377,23 @@ const getOverallAssessment = (airData) => {
   };
 };
 
-const recommendationsFor = (label) => {
-  switch (label) {
-    case "SATISFACTORY":
-      return {
-        summary:
-          "Air quality is satisfactory. Most people can continue their normal activities.",
-        do: [
-          "Continue normal outdoor activities.",
-          "Monitor air quality if you spend long periods outdoors.",
-        ],
-        avoid: [
-          "Avoid unnecessary exposure to smoke, dust and vehicle exhaust.",
-        ],
-      };
-
-    case "POOR":
-      return {
-        summary:
-          "Air pollution is elevated. Sensitive people should reduce prolonged outdoor exposure.",
-        do: [
-          "Reduce prolonged outdoor exercise.",
-          "Choose routes away from heavy traffic.",
-          "Keep indoor spaces ventilated when outdoor air is cleaner.",
-        ],
-        avoid: [
-          "Avoid strenuous outdoor activity.",
-          "Avoid areas with smoke, dust and heavy vehicle emissions.",
-        ],
-      };
-
-    case "VERY POOR":
-      return {
-        summary:
-          "Air quality is very poor. Reduce outdoor exposure, particularly for sensitive groups.",
-        do: [
-          "Prefer indoor activities in a cleaner-air environment.",
-          "Use a suitable HEPA air purifier if available.",
-          "Consider a well-fitted N95 or FFP2 respirator for particle pollution when outdoors.",
-        ],
-        avoid: [
-          "Avoid outdoor exercise.",
-          "Avoid smoke, dust and heavily polluted locations.",
-        ],
-      };
-
-    case "SEVERE":
-      return {
-        summary:
-          "Air pollution is severe. Everyone should take steps to reduce exposure.",
-        do: [
-          "Stay indoors in a cleaner-air environment where possible.",
-          "Keep windows closed when outdoor air is polluted.",
-          "Use an appropriate indoor air purifier if available.",
-          "Follow local public-health advisories.",
-        ],
-        avoid: [
-          "Avoid outdoor physical exertion.",
-          "Avoid smoke, dust and heavily polluted areas.",
-        ],
-      };
-
-    case "UNHEALTHY FOR SENSITIVE GROUPS":
-      return {
-        summary:
-          "Sensitive groups may be affected. Consider reducing prolonged or strenuous outdoor activity.",
-        do: [
-          "Choose less busy routes and take breaks during outdoor exercise.",
-          "Keep prescribed reliever medication accessible if you have asthma, as directed by your clinician.",
-        ],
-        avoid: [
-          "Avoid strenuous exercise near traffic, construction dust or smoke.",
-        ],
-      };
-
-    case "UNHEALTHY":
-      return {
-        summary:
-          "Reduce outdoor exposure, especially if you are sensitive to air pollution.",
-        do: [
-          "Move exercise indoors or reschedule it for a time with better air quality.",
-          "Keep doors and windows closed when outdoor pollution is high, if indoor air is cleaner.",
-          "If available, use a correctly sized HEPA air cleaner indoors.",
-        ],
-        avoid: [
-          "Avoid outdoor exertion and places with heavy traffic, smoke or dust.",
-          "Do not rely on a cloth or surgical mask for fine-particle protection.",
-        ],
-      };
-
-    case "VERY UNHEALTHY":
-      return {
-        summary:
-          "Health risks are increased. Take stronger steps to reduce exposure.",
-        do: [
-          "Stay indoors in a cleaner-air room where possible.",
-          "Reduce physical exertion.",
-          "Use a well-fitted N95 or FFP2 respirator if you must be outdoors in particle pollution. It does not protect against gases.",
-        ],
-        avoid: ["Avoid outdoor exercise, smoke and high-traffic areas."],
-      };
-
-    case "HAZARDOUS":
-      return {
-        summary:
-          "Air quality is hazardous. Everyone should reduce exposure and follow local public-health advice.",
-        do: [
-          "Stay indoors in a cleaner-air room.",
-          "Keep windows and doors closed when outdoor air is polluted.",
-          "Use an appropriate indoor air cleaner if available.",
-          "Seek medical advice for breathing difficulty or worsening symptoms.",
-        ],
-        avoid: [
-          "Avoid outdoor activities and physical exertion.",
-          "Avoid smoke, dust and heavily polluted areas.",
-        ],
-      };
-
-    default:
-      return {
-        summary:
-          "There is not enough reliable information to assess the current air-quality condition.",
-        do: [
-          "Check again when a fresh air-quality reading is available.",
-          "If you can see or smell smoke or feel unwell, reduce exposure and follow local health advice.",
-        ],
-        avoid: [
-          "Do not treat missing readings as evidence that the air is clean.",
-        ],
-      };
-  }
-};
-
 function Air() {
   const [location, setLocation] = useState(null);
   const [search, setSearch] = useState("");
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [airData, setAirData] = useState(null);
-  const [weatherData, setWeatherData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [showAll, setShowAll] = useState(false);
   const [selectedParameter, setSelectedParameter] = useState(null);
+  const [scoreData, setScoreData] = useState(null);
 
   const normalizedSearch = search.trim().toLowerCase();
 
   const filteredLocations = normalizedSearch
     ? locations
-        .filter((item) => item.loc.toLowerCase().includes(normalizedSearch))
-        .slice(0, 8)
+      .filter((item) => item.loc.toLowerCase().includes(normalizedSearch))
+      .slice(0, 8)
     : [];
 
   useEffect(() => {
@@ -544,9 +405,9 @@ function Air() {
       setLoading(true);
       setError("");
       setAirData(null);
-      setWeatherData(null);
       setShowAll(false);
       setSelectedParameter(null);
+      setScoreData(null);
 
       try {
         const result = await getAirQuality(location.lat, location.long);
@@ -554,12 +415,18 @@ function Air() {
         if (ignore) return;
 
         setAirData(result.air);
-        setWeatherData(result.weather);
+
+        setScoreData({
+          score: result.score,
+          status: result.status,
+          scoreDetails: result.scoreDetails,
+          recommendations: result.recommendations,
+        });
       } catch {
         if (ignore) return;
 
         setAirData(null);
-        setWeatherData(null);
+        setScoreData(null);
         setError(
           "Unable to load air-quality data. Check your connection and try again.",
         );
@@ -575,12 +442,24 @@ function Air() {
     };
   }, [location]);
 
-  const assessment = useMemo(() => getOverallAssessment(airData), [airData]);
+  const assessment = useMemo(() => {
+    if (!scoreData) {
+      return getOverallAssessment(airData);
+    }
 
-  const recommendations = useMemo(
-    () => recommendationsFor(assessment.label),
-    [assessment.label],
-  );
+    return {
+      label: scoreData.status,
+      description: scoreData.recommendations?.summary,
+      indexName: "EcoSentinel Score",
+      indexValue: scoreData.score,
+    };
+  }, [airData, scoreData]);
+
+  const recommendations = scoreData?.recommendations ?? {
+    summary: "Air-quality recommendations are unavailable.",
+    do: [],
+    avoid: [],
+  };
 
   const parameterStatuses = useMemo(
     () =>
@@ -645,13 +524,11 @@ function Air() {
   const renderParameterCard = (item) => (
     <button
       type="button"
-      className={`air-parameter-card ${
-        item.status ? levelClass(item.status.label) : "unrated"
-      } ${
-        validNumber(item.subIndex) && Number(item.subIndex) > 100
+      className={`air-parameter-card ${item.status ? levelClass(item.status.label) : "unrated"
+        } ${validNumber(item.subIndex) && Number(item.subIndex) > 100
           ? "driver"
           : ""
-      }`}
+        }`}
       key={item.key}
       onClick={() => setSelectedParameter(item)}
       aria-label={`View information about ${item.label}`}
@@ -666,8 +543,8 @@ function Air() {
       <strong className="air-card-value">
         {validNumber(item.value)
           ? `${Number(item.value).toLocaleString(undefined, {
-              maximumFractionDigits: 2,
-            })}${item.unit ? ` ${item.unit}` : ""}`
+            maximumFractionDigits: 2,
+          })}${item.unit ? ` ${item.unit}` : ""}`
           : "N/A"}
       </strong>
 
@@ -676,8 +553,8 @@ function Air() {
           ? item.status.standard
             ? `${item.status.label} · CPCB indicative`
             : item.key === "uv_index" ||
-                item.key === "european_aqi" ||
-                item.key === "us_aqi"
+              item.key === "european_aqi" ||
+              item.key === "us_aqi"
               ? item.status.label
               : `${item.status.label} · AQI ${item.subIndex}`
           : validNumber(item.value)
@@ -786,7 +663,7 @@ function Air() {
 
       {loading && (
         <div className="air-message loading" role="status">
-          Loading air-quality and weather readings...
+          Loading air-quality readings...
         </div>
       )}
 
@@ -824,9 +701,11 @@ function Air() {
               <p>{assessment.description || assessment.reason}</p>
 
               <small>
-                {assessment.indexName
-                  ? `Assessment based on the ${assessment.indexName} supplied by Open-Meteo.`
-                  : "An overall status is not assigned without a valid air-quality index."}
+                {scoreData?.score !== null &&
+                scoreData?.score !== undefined &&
+                Array.isArray(scoreData?.scoreDetails?.availablePollutants)
+                  ? `Calculated using ${scoreData.scoreDetails.availablePollutants.length} of 6 available pollutant indices.`
+                  : "An overall score cannot be calculated because sufficient pollutant data is unavailable."}
               </small>
             </div>
 
@@ -963,35 +842,6 @@ function Air() {
             </div>
           </section>
 
-          <section className="air-section weather-section">
-            <div className="air-section-heading">
-              <div>
-                <span className="air-section-tag">LOCAL CONDITIONS</span>
-
-                <h2>Weather Conditions</h2>
-
-                <p>
-                  Weather measurements are shown separately and are not averaged
-                  into the air-quality index.
-                </p>
-              </div>
-            </div>
-
-            <div className="air-weather-grid">
-              {weatherFields.map(([label, key, unit]) => (
-                <div className="air-weather-card" key={key}>
-                  <span>{label}</span>
-
-                  <strong>
-                    {validNumber(weatherData?.[key])
-                      ? `${weatherData[key]}${unit ? ` ${unit}` : ""}`
-                      : "N/A"}
-                  </strong>
-                </div>
-              ))}
-            </div>
-          </section>
-
           <p className="air-disclaimer">
             Health guidance is general information, not a diagnosis. AQI
             categories are based on the index returned by the data provider and
@@ -1045,9 +895,8 @@ function Air() {
 
               <strong>
                 {validNumber(selectedParameter.value)
-                  ? `${selectedParameter.value}${
-                      selectedParameter.unit ? ` ${selectedParameter.unit}` : ""
-                    }`
+                  ? `${selectedParameter.value}${selectedParameter.unit ? ` ${selectedParameter.unit}` : ""
+                  }`
                   : "Unavailable"}
               </strong>
 
